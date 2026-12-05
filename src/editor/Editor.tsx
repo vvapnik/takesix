@@ -99,11 +99,15 @@ export function Editor() {
     download(standaloneHtml(doc), 'text/html', fileName(doc).replace(/\.takesix\.json$/, '.html'))
   }
 
-  // A link to this editor with the diagram inside (#takesix=...), copied to the clipboard
-  async function copyLink() {
+  // A link with the diagram inside (#takesix=...), copied to the clipboard: to
+  // this editor, or to the read-only view page (for Notion embeds, chats, a README)
+  async function copyLink(page: 'editor' | 'view') {
     setSaveOpen(false)
+    const base = page === 'editor'
+      ? window.location.origin + window.location.pathname
+      : new URL('../view/', window.location.href).href
     try {
-      const link = await createEditorLink(doc, window.location.origin + window.location.pathname)
+      const link = await createEditorLink(doc, base)
       if (!link) { setError('This diagram is too big to open by link: save it as JSON or HTML.'); return }
       await navigator.clipboard.writeText(link)
       setLinkCopied(true)
@@ -208,8 +212,11 @@ export function Editor() {
                 <button type="button" role="menuitem" onClick={saveHtml} title="One HTML file that opens as the diagram without a server">
                   HTML
                 </button>
-                <button type="button" role="menuitem" onClick={copyLink} title="Copies a link to this editor with the diagram inside">
-                  Link
+                <button type="button" role="menuitem" onClick={() => copyLink('editor')} title="Copies a link to this editor with the diagram inside">
+                  Editor link
+                </button>
+                <button type="button" role="menuitem" onClick={() => copyLink('view')} title="Copies a read-only link with the diagram inside, to embed in Notion or share">
+                  View link
                 </button>
               </div>
             )}
