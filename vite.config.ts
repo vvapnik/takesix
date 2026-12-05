@@ -9,7 +9,7 @@ import about from './src/about.json'
 // Served from https://takesix.vapnik.de/ (vvapnik.github.io/takesix/ redirects
 // there). Relative asset paths work at the domain root and under /takesix/ alike.
 // Pages: the landing page, the editor, the examples, the agent guide, the format,
-// the FAQ and embedding.
+// the FAQ, embedding and the Confluence app.
 
 // FAQPage structured data for the FAQ page, from the same source as its text
 const FAQ_JSONLD = `<script type="application/ld+json">${JSON.stringify({
@@ -82,6 +82,7 @@ export default defineConfig({
         format: resolve(import.meta.dirname, 'format/index.html'),
         faq: resolve(import.meta.dirname, 'faq/index.html'),
         embed: resolve(import.meta.dirname, 'embed/index.html'),
+        confluence: resolve(import.meta.dirname, 'confluence/index.html'),
       },
     },
   },
