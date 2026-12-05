@@ -13,7 +13,8 @@ declare module 'react' {
 }
 
 // How to put a diagram on another page without React: an <iframe> with a
-// self-contained HTML file, or the <take-six> web component from a CDN.
+// self-contained HTML file, the <take-six> web component from a CDN, or a
+// link to the view page (/view/) for places that take only a link.
 
 const REACT = 'https://github.com/vvapnik/takesix-react'
 const ELEMENT_URL = 'https://cdn.jsdelivr.net/npm/@takesix/react@1/dist/element.js'
@@ -49,6 +50,14 @@ const INLINE = `<take-six theme="dark" view="in=api" style="height: 600px">
   </script>
 </take-six>`
 
+const VIEW_SRC = `https://takesix.vapnik.de/view/?src=https://github.com/acme/shop/blob/main/docs/architecture.takesix.json`
+
+const VIEW_IFRAME = `<iframe
+  src="https://takesix.vapnik.de/view/?src=https://example.com/architecture.takesix.json&theme=dark#in=api"
+  title="Architecture of the shop"
+  style="width: 100%; height: 520px; border: 0"
+></iframe>`
+
 const STYLE = `take-six {
   height: 70vh;
   border: 1px solid #d9dee5;
@@ -61,6 +70,7 @@ const SECTIONS = [
   { id: 'element', title: 'The <take-six> element' },
   { id: 'attributes', title: 'Attributes' },
   { id: 'size', title: 'Size and style' },
+  { id: 'link', title: 'A link' },
   { id: 'react', title: 'In a React app' },
 ]
 
@@ -99,6 +109,10 @@ export function EmbedPage() {
               <strong>The <code>{'<take-six>'}</code> element</strong>: one script, then a tag per diagram that reads
               the <code>.takesix.json</code> file directly. Best when you keep the JSON next to your docs and update it
               often.
+            </li>
+            <li>
+              <strong>A link</strong> to the <a href="/view/">view page</a>: for places that take a link but no
+              script or file, such as notes apps and wikis that embed web pages, chats or a README.
             </li>
           </ul>
 
@@ -183,6 +197,30 @@ export function EmbedPage() {
             fits its blocks into whatever room it gets:
           </p>
           <CodeBlock code={STYLE} label="CSS" />
+
+          <h2 id="link">A link</h2>
+          <p>
+            The view page <code>takesix.vapnik.de/view/</code> shows one diagram, read-only, filling the window or the
+            frame it is embedded in. It takes the diagram from the link in one of two ways.
+          </p>
+          <p>
+            <strong>The diagram inside the link.</strong> In <a href="/editor/">the editor</a>, choose{' '}
+            <strong>Save → View link</strong>. The diagram is packed into the part of the link after <code>#</code>,
+            which browsers never send to a server: nothing is uploaded or stored anywhere. The link is about a third
+            of the JSON’s size; diagrams whose link would pass 100 000 characters need a file instead.
+          </p>
+          <p>
+            <strong>A file anywhere on the web.</strong> Put the file’s URL after <code>?src=</code>. A link to a file
+            page on GitHub works as it is, the page reads the raw file:
+          </p>
+          <CodeBlock code={VIEW_SRC} label="URL" />
+          <p>
+            As with the element, the file is fetched by the reader’s browser, so the server must allow it (CORS):
+            GitHub raw files and gists do. Add <code>&amp;theme=light</code> or <code>&amp;theme=dark</code> to fix the
+            theme, and <code>#in=api</code> to open a block. The page has no analytics and loads no fonts from
+            elsewhere. Where a page can hold an iframe but not your files, embed the link:
+          </p>
+          <CodeBlock code={VIEW_IFRAME} label="HTML" />
 
           <h2 id="react">In a React app</h2>
           <p>

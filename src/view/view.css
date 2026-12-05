@@ -1,0 +1,16 @@
+html,
+body {
+  overflow: hidden;
+}
+
+#root,
+.view,
+.view-message {
+  height: 100dvh;
+}
+
+.view-message .takesix-preloader p {
+  max-width: 36rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

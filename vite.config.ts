@@ -42,11 +42,11 @@ export default defineConfig({
   base: './',
   plugins: [
     react(),
-    // The editor is not prerendered: it shows the loading screen until its
-    // script runs and React replaces the content of #root.
+    // The editor and the view page are not prerendered: they show the loading
+    // screen until their script runs and React replaces the content of #root.
     {
       name: 'takesix-preloader',
-      transformIndexHtml: (html, ctx) => ctx.path.startsWith('/editor/')
+      transformIndexHtml: (html, ctx) => ctx.path.startsWith('/editor/') || ctx.path.startsWith('/view/')
         ? html.replace('<div id="root"></div>', `<div id="root">${PRELOADER_HTML}</div>`)
         : html,
     },
@@ -82,6 +82,7 @@ export default defineConfig({
         format: resolve(import.meta.dirname, 'format/index.html'),
         faq: resolve(import.meta.dirname, 'faq/index.html'),
         embed: resolve(import.meta.dirname, 'embed/index.html'),
+        view: resolve(import.meta.dirname, 'view/index.html'),
       },
     },
   },
