@@ -221,6 +221,10 @@ export function EmbedPage() {
             elsewhere. Where a page can hold an iframe but not your files, embed the link:
           </p>
           <CodeBlock code={VIEW_IFRAME} label="HTML" />
+          <p>
+            Notes apps and wikis that embed web pages take the link as it is. Step by step for Notion:{' '}
+            <a href="/notion/">a diagram in a Notion page</a>.
+          </p>
 
           <h2 id="react">In a React app</h2>
           <p>
