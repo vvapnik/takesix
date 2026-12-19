@@ -1,71 +1,72 @@
 {
-  "takesix": "1.0",
+  "takesix": "1.3",
   "title": "Shop data model",
   "description": "Orders in the middle, the tables they touch above and below; open a table for its columns",
+  "meta": {
+    "takesix.mode": "show"
+  },
   "blocks": [
     {
       "id": "customer",
-      "at": "A1:C1",
-      "icon": "👤",
+      "at": "A1:B1",
       "title": "Customer",
       "description": "Accounts and their addresses",
+      "figure": "<svg viewBox='0 0 160 96'><style>.l{stroke:#475569;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.f{fill:#e2e8f0}.a{fill:#3d6aff}.g{fill:#30a46c}.w{fill:#f5a524}.x{fill:#e5484d}.t{fill:#1e293b;font:700 15px sans-serif;text-anchor:middle}.s{fill:#64748b;font:12px sans-serif;text-anchor:middle}@media (prefers-color-scheme:dark){.l{stroke:#a3b1c6}.f{fill:#334155}.t{fill:#f1f5f9}.s{fill:#94a3b8}}</style><g transform='translate(48 6)'><circle class='f l' cx='32' cy='16' r='11'/><path class='f l' d='M10 53c0-14 9-21 22-21s22 7 22 21'/></g><text class='t' x='80' y='84'>Customer</text></svg>",
       "details": "## Columns\n\n- `id` uuid, primary key\n- `email` text, unique\n- `name` text\n- `created_at` timestamp\n\n## Relations\n\nOne customer places many orders. Addresses live in a separate table, so an old order keeps the address it was shipped to."
     },
     {
       "id": "product",
-      "at": "D1:F1",
-      "icon": "📦",
+      "at": "A6:B6",
       "title": "Product",
       "description": "Name, price and stock",
+      "figure": "<svg viewBox='0 0 160 96'><style>.l{stroke:#475569;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.f{fill:#e2e8f0}.a{fill:#3d6aff}.g{fill:#30a46c}.w{fill:#f5a524}.x{fill:#e5484d}.t{fill:#1e293b;font:700 15px sans-serif;text-anchor:middle}.s{fill:#64748b;font:12px sans-serif;text-anchor:middle}@media (prefers-color-scheme:dark){.l{stroke:#a3b1c6}.f{fill:#334155}.t{fill:#f1f5f9}.s{fill:#94a3b8}}</style><g transform='translate(48 6)'><path class='f l' d='M32 3l24 12v26L32 53 8 41V15z'/><path class='l' d='M8 15l24 12 24-12M32 27v26'/></g><text class='t' x='80' y='84'>Product</text></svg>",
       "details": "## Columns\n\n- `id` uuid, primary key\n- `sku` text, unique\n- `name` text\n- `price` integer, in cents\n- `stock` integer\n\n## Relations\n\nOrder lines point to a product, but copy its price: changing a price never changes an old order."
     },
     {
       "id": "order",
-      "at": "B3:E3",
-      "icon": "🧾",
+      "at": "B3:E4",
       "title": "Order",
-      "description": "Who bought what, paid how, shipped where",
+      "description": "Who bought what",
+      "figure": "<svg viewBox='0 0 400 180'><style>.l{stroke:#475569;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.f{fill:#e2e8f0}.a{fill:#3d6aff}.g{fill:#30a46c}.w{fill:#f5a524}.x{fill:#e5484d}.t{fill:#1e293b;font:700 15px sans-serif;text-anchor:middle}.s{fill:#64748b;font:12px sans-serif;text-anchor:middle}@media (prefers-color-scheme:dark){.l{stroke:#a3b1c6}.f{fill:#334155}.t{fill:#f1f5f9}.s{fill:#94a3b8}}</style><rect class='f l' x='96' y='10' width='182' height='160' rx='8'/><rect class='a' x='96' y='10' width='182' height='34' rx='8'/><text x='187' y='32' font-family='sans-serif' font-size='15' font-weight='700' fill='#fff' text-anchor='middle'>status and total</text><rect class='' x='112' y='56' width='150' height='24' rx='4' fill='#8e8e93' fill-opacity='.35'/><text class='t' x='187' y='73' style='font-size:13px;text-anchor:middle'>quantity × product</text><rect class='' x='112' y='90' width='150' height='24' rx='4' fill='#8e8e93' fill-opacity='.35'/><text class='t' x='187' y='107' style='font-size:13px;text-anchor:middle'>quantity × product</text><rect class='' x='112' y='124' width='150' height='24' rx='4' fill='#8e8e93' fill-opacity='.35'/><text class='t' x='187' y='141' style='font-size:13px;text-anchor:middle'>quantity × product</text><g transform='translate(270 74) scale(1.1)'><path class='f l' d='M22 10h34a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H22L4 28z'/><circle class='a' cx='20' cy='28' r='4'/></g><text class='t' x='310' y='110' style='font-size:18px;text-anchor:middle'>%</text></svg>",
       "children": [
         {
           "id": "order-head",
-          "at": "B1:C2",
-          "icon": "🧾",
+          "at": "A1:C6",
           "title": "Order",
-          "description": "One purchase: customer, status and total",
+          "description": "One purchase",
+          "figure": "<svg viewBox='0 0 300 330'><style>.l{stroke:#475569;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.f{fill:#e2e8f0}.a{fill:#3d6aff}.g{fill:#30a46c}.w{fill:#f5a524}.x{fill:#e5484d}.t{fill:#1e293b;font:700 15px sans-serif;text-anchor:middle}.s{fill:#64748b;font:12px sans-serif;text-anchor:middle}@media (prefers-color-scheme:dark){.l{stroke:#a3b1c6}.f{fill:#334155}.t{fill:#f1f5f9}.s{fill:#94a3b8}}.h{animation:h 9s ease-in-out infinite}@keyframes h{0%,25%{opacity:1;transform:translate(22px,228px)}35%,58%{opacity:1;transform:translate(112px,228px)}68%,92%{opacity:1;transform:translate(202px,228px)}to{opacity:1;transform:translate(22px,228px)}}</style><rect class='f l' x='50' y='12' width='200' height='186' rx='9'/><g transform='translate(64.8 30) scale(0.85)'><circle class='f l' cx='32' cy='16' r='11'/><path class='f l' d='M10 53c0-14 9-21 22-21s22 7 22 21'/></g><text class='t' x='130' y='60' style='font-size:17px;text-anchor:start'>customer</text><path class='l' d='M66 94h168'/><text class='s' x='70' y='122' style='font-size:15px;text-anchor:start'>placed at</text><path class='l' d='M66 140h168'/><text class='t' x='70' y='174' style='font-size:19px;text-anchor:start'>total</text><rect class='h' width='76' height='34' rx='17' fill='#3d6aff' fill-opacity='.35'/><rect class='l' x='22' y='228' width='76' height='34' rx='17'/><text class='t' x='60' y='250' style='font-size:14px;text-anchor:middle'>new</text><rect class='l' x='112' y='228' width='76' height='34' rx='17'/><text class='t' x='150' y='250' style='font-size:14px;text-anchor:middle'>paid</text><rect class='l' x='202' y='228' width='76' height='34' rx='17'/><text class='t' x='240' y='250' style='font-size:14px;text-anchor:middle'>shipped</text><rect x='94' y='282' width='112' height='32' rx='16' fill='none' stroke='#e5484d' stroke-width='3' stroke-dasharray='6 5'/><text class='t' x='150' y='303' style='font-size:14px;text-anchor:middle'>cancelled</text></svg>",
           "details": "## Columns\n\n- `id` uuid, primary key\n- `customer_id` → Customer\n- `status` new · paid · shipped · cancelled\n- `total` integer, in cents\n- `placed_at` timestamp"
         },
         {
           "id": "order-line",
-          "at": "B4:C5",
-          "icon": "📄",
+          "at": "E1:F3",
           "title": "Order line",
-          "description": "One product in an order, with quantity and price",
+          "figure": "<svg viewBox='0 0 200 170'><style>.l{stroke:#475569;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.f{fill:#e2e8f0}.a{fill:#3d6aff}.g{fill:#30a46c}.w{fill:#f5a524}.x{fill:#e5484d}.t{fill:#1e293b;font:700 15px sans-serif;text-anchor:middle}.s{fill:#64748b;font:12px sans-serif;text-anchor:middle}@media (prefers-color-scheme:dark){.l{stroke:#a3b1c6}.f{fill:#334155}.t{fill:#f1f5f9}.s{fill:#94a3b8}}</style><g transform='translate(12.8 22) scale(1.1)'><path class='f l' d='M32 3l24 12v26L32 53 8 41V15z'/><path class='l' d='M8 15l24 12 24-12M32 27v26'/></g><text class='t' x='48' y='102' style='font-size:14px;text-anchor:middle'>product</text><text class='t' x='94' y='62' style='font-size:22px;text-anchor:middle'>×</text><text class='t' x='148' y='62' style='font-size:15px;text-anchor:middle'>quantity</text><rect class='f l' x='22' y='122' width='156' height='32' rx='6'/><text class='t' x='100' y='143' style='font-size:15px;text-anchor:middle'>price, copied</text></svg>",
           "details": "## Columns\n\n- `order_id` → Order\n- `product_id` → Product\n- `quantity` integer\n- `unit_price` integer, copied from the product"
         },
         {
           "id": "discount",
-          "at": "E4:F5",
-          "icon": "🏷️",
+          "at": "E5:F6",
           "title": "Discount",
-          "description": "A code that lowers the price of some lines",
+          "figure": "<svg viewBox='0 0 160 96'><style>.l{stroke:#475569;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.f{fill:#e2e8f0}.a{fill:#3d6aff}.g{fill:#30a46c}.w{fill:#f5a524}.x{fill:#e5484d}.t{fill:#1e293b;font:700 15px sans-serif;text-anchor:middle}.s{fill:#64748b;font:12px sans-serif;text-anchor:middle}@media (prefers-color-scheme:dark){.l{stroke:#a3b1c6}.f{fill:#334155}.t{fill:#f1f5f9}.s{fill:#94a3b8}}</style><g transform='translate(40 4) scale(1.25)'><path class='f l' d='M22 10h34a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H22L4 28z'/><circle class='a' cx='20' cy='28' r='4'/></g><text class='t' x='84' y='46' style='font-size:22px;text-anchor:middle'>%</text><text class='s' x='80' y='88' style='font-size:14px;text-anchor:middle'>until a date</text></svg>",
           "details": "## Columns\n\n- `code` text, primary key\n- `percent` integer\n- `valid_until` date"
         }
       ]
     },
     {
       "id": "payment",
-      "at": "A5:C5",
-      "icon": "💳",
+      "at": "E1:F1",
       "title": "Payment",
       "description": "Charges and refunds per order",
+      "figure": "<svg viewBox='0 0 160 96'><style>.l{stroke:#475569;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.f{fill:#e2e8f0}.a{fill:#3d6aff}.g{fill:#30a46c}.w{fill:#f5a524}.x{fill:#e5484d}.t{fill:#1e293b;font:700 15px sans-serif;text-anchor:middle}.s{fill:#64748b;font:12px sans-serif;text-anchor:middle}@media (prefers-color-scheme:dark){.l{stroke:#a3b1c6}.f{fill:#334155}.t{fill:#f1f5f9}.s{fill:#94a3b8}}</style><g transform='translate(48 6)'><rect class='f l' x='4' y='9' width='56' height='38' rx='5'/><path d='M4 21h56' stroke='#3d6aff' stroke-width='7'/><path class='l' d='M12 37h14'/></g><text class='t' x='80' y='84'>Payment</text></svg>",
       "details": "## Columns\n\n- `id` uuid, primary key\n- `order_id` → Order\n- `amount` integer, in cents; negative for a refund\n- `provider_ref` text\n- `status` pending · succeeded · failed"
     },
     {
       "id": "shipment",
-      "at": "D5:F5",
-      "icon": "🚚",
+      "at": "E6:F6",
       "title": "Shipment",
       "description": "Parcels, carrier and tracking",
+      "figure": "<svg viewBox='0 0 160 96'><style>.l{stroke:#475569;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.f{fill:#e2e8f0}.a{fill:#3d6aff}.g{fill:#30a46c}.w{fill:#f5a524}.x{fill:#e5484d}.t{fill:#1e293b;font:700 15px sans-serif;text-anchor:middle}.s{fill:#64748b;font:12px sans-serif;text-anchor:middle}@media (prefers-color-scheme:dark){.l{stroke:#a3b1c6}.f{fill:#334155}.t{fill:#f1f5f9}.s{fill:#94a3b8}}</style><g transform='translate(48 6)'><path class='f l' d='M3 10h34v30H3zM37 20h12l11 10v10H37z'/><circle class='a' cx='16' cy='43' r='6'/><circle class='a' cx='48' cy='43' r='6'/></g><text class='t' x='80' y='84'>Shipment</text></svg>",
       "details": "## Columns\n\n- `id` uuid, primary key\n- `order_id` → Order\n- `carrier` text\n- `tracking` text\n- `shipped_at` timestamp\n\nA large order can leave in several parcels."
     }
   ],
@@ -76,14 +77,14 @@
       "label": "places"
     },
     {
-      "from": "order",
-      "to": "product",
-      "label": "lists"
-    },
-    {
       "from": "payment",
       "to": "order",
       "label": "pays"
+    },
+    {
+      "from": "order",
+      "to": "product",
+      "label": "lists"
     },
     {
       "from": "order",

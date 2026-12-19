@@ -1,24 +1,28 @@
 {
-  "takesix": "1.0",
+  "takesix": "1.3",
   "title": "Launch a new website: to-do list",
-  "description": "From idea to the first month after launch, top to bottom. ✅ done, ⏳ in progress, ○ not started",
+  "description": "From idea to the first month after launch: 5 of 17 tasks done, 2 in progress. ✅ done, ⏳ in progress, ○ not started",
+  "meta": {
+    "takesix.mode": "explain"
+  },
   "blocks": [
     {
       "id": "prepare",
+      "at": "A2:D2",
       "icon": "⏳",
       "title": "1–3. Prepare",
-      "description": "Plan done; content and build in progress",
+      "description": "5 of 12 done, 2 in progress",
       "children": [
         {
           "id": "plan",
-          "at": "B1:C1",
+          "at": "A2:D2",
           "icon": "✅",
           "title": "1. Plan",
-          "description": "Done: goal, audience, sitemap, date",
+          "description": "3 of 3 done",
           "children": [
             {
               "id": "plan-goal",
-              "at": "A3:B3",
+              "at": "B1:E2",
               "icon": "✅",
               "title": "Goal and audience",
               "description": "Who the site is for and what they should do",
@@ -26,14 +30,14 @@
             },
             {
               "id": "plan-sitemap",
-              "at": "C3:D3",
+              "at": "B3:E4",
               "icon": "✅",
               "title": "Sitemap",
               "description": "Home, pricing, docs, blog"
             },
             {
               "id": "plan-date",
-              "at": "E3:F3",
+              "at": "B5:E6",
               "icon": "✅",
               "title": "Launch date",
               "description": "Fixed, with a week of buffer"
@@ -42,21 +46,21 @@
         },
         {
           "id": "content",
-          "at": "C3:D3",
+          "at": "B3:E3",
           "icon": "⏳",
           "title": "2. Content",
-          "description": "Texts ready; screenshots and video not yet",
+          "description": "1 of 4 done, 1 in progress",
           "children": [
             {
               "id": "content-copy",
-              "at": "B2:C2",
+              "at": "A2:C3",
               "icon": "✅",
               "title": "Page copy",
               "description": "Home and pricing texts"
             },
             {
               "id": "content-shots",
-              "at": "D2:E2",
+              "at": "D2:F3",
               "icon": "⏳",
               "title": "Screenshots",
               "description": "Four of six done",
@@ -64,14 +68,14 @@
             },
             {
               "id": "content-video",
-              "at": "B4:C4",
+              "at": "A4:C5",
               "icon": "○",
               "title": "Demo video",
               "description": "60 seconds, no voice-over"
             },
             {
               "id": "content-legal",
-              "at": "D4:E4",
+              "at": "D4:F5",
               "icon": "○",
               "title": "Legal pages",
               "description": "Privacy policy and imprint",
@@ -81,75 +85,74 @@
         },
         {
           "id": "build",
-          "at": "D5:E5",
+          "at": "C4:F4",
           "icon": "⏳",
           "title": "3. Build",
-          "description": "Design done, pages half built",
+          "description": "1 of 5 done, 1 in progress",
           "children": [
             {
               "id": "build-design",
-              "at": "A2:B2",
+              "at": "A1:C2",
               "icon": "✅",
               "title": "Design",
               "description": "Approved mockups for all pages"
             },
             {
               "id": "build-pages",
-              "at": "C2:D2",
+              "at": "D1:F2",
               "icon": "⏳",
               "title": "Pages",
               "description": "Home and pricing built, docs and blog next"
             },
             {
               "id": "build-forms",
-              "at": "E2:F2",
+              "at": "A3:C4",
               "icon": "○",
               "title": "Sign-up form",
               "description": "Connected to the mailing list"
             },
             {
               "id": "build-seo",
-              "at": "B4:C4",
+              "at": "D3:F4",
               "icon": "○",
               "title": "SEO basics",
               "description": "Titles, previews, sitemap, robots.txt"
             },
             {
               "id": "build-speed",
-              "at": "D4:E4",
+              "at": "A5:C6",
               "icon": "○",
               "title": "Speed check",
               "description": "Under 2 s on a mid-range phone"
             }
           ]
         }
-      ],
-      "at": "B1:C1"
+      ]
     },
     {
       "id": "launch",
-      "at": "C3:D3",
+      "at": "B3:E3",
       "icon": "○",
       "title": "4. Launch",
-      "description": "Not started: domain, analytics, email",
+      "description": "Domain, analytics, email",
       "children": [
         {
           "id": "launch-domain",
-          "at": "A3:B3",
+          "at": "B1:E2",
           "icon": "○",
           "title": "Domain and HTTPS",
           "description": "DNS, certificate, redirects"
         },
         {
           "id": "launch-analytics",
-          "at": "C3:D3",
+          "at": "B3:E4",
           "icon": "○",
           "title": "Analytics",
           "description": "Cookieless counter, goals"
         },
         {
           "id": "launch-announce",
-          "at": "E3:F3",
+          "at": "B5:E6",
           "icon": "○",
           "title": "Announcement",
           "description": "Email to the waiting list"
@@ -158,44 +161,26 @@
     },
     {
       "id": "after",
-      "at": "D5:E5",
+      "at": "C4:F4",
       "icon": "○",
       "title": "5. First month",
-      "description": "Not started: numbers and feedback",
+      "description": "Numbers and feedback",
       "children": [
         {
           "id": "after-numbers",
-          "at": "B3:C3",
+          "at": "A3:C4",
           "icon": "○",
           "title": "Weekly numbers",
           "description": "Visits, sign-ups, sources"
         },
         {
           "id": "after-feedback",
-          "at": "D3:E3",
+          "at": "D3:F4",
           "icon": "○",
           "title": "Feedback",
           "description": "Five calls with first users"
         }
       ]
-    }
-  ],
-  "links": [
-    {
-      "from": "prepare",
-      "to": "launch"
-    },
-    {
-      "from": "launch",
-      "to": "after"
-    },
-    {
-      "from": "plan",
-      "to": "content"
-    },
-    {
-      "from": "content",
-      "to": "build"
     }
   ]
 }

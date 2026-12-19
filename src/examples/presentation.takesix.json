@@ -1,125 +1,169 @@
 {
-  "takesix": "1.0",
+  "takesix": "1.3",
   "title": "From cron jobs to a job queue",
-  "description": "A 15-minute team talk in four parts; open a part for its slides and speaker notes",
+  "description": "A 15-minute team talk in four parts",
+  "meta": {
+    "takesix.mode": "show"
+  },
   "blocks": [
     {
       "id": "problem",
-      "at": "A1:C1",
+      "at": "A1:C3",
       "icon": "1",
       "title": "The problem",
-      "description": "Cron jobs fail without a sound",
+      "figure": "<svg viewBox='0 0 300 180'><style>.l{stroke:#475569;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.f{fill:#e2e8f0}.a{fill:#3d6aff}.g{fill:#30a46c}.w{fill:#f5a524}.x{fill:#e5484d}.t{fill:#1e293b;font:700 15px sans-serif;text-anchor:middle}.s{fill:#64748b;font:12px sans-serif;text-anchor:middle}@media (prefers-color-scheme:dark){.l{stroke:#a3b1c6}.f{fill:#334155}.t{fill:#f1f5f9}.s{fill:#94a3b8}}</style><g transform='translate(34.8 26) scale(1.6)'><circle class='f l' cx='32' cy='28' r='24'/><path class='l' d='M32 13v15l10 7'/></g><g transform='translate(160.8 26) scale(1.6)'><path class='f l' d='M12 42c6-5 5-12 6-20a14 14 0 0 1 28 0c1 8 0 15 6 20z'/><path class='l' d='M27 49c2 4 8 4 10 0'/></g><path d='M166 118L258 22' stroke='#e5484d' stroke-width='7' stroke-linecap='round'/><text class='t' x='150' y='158' style='font-size:19px;text-anchor:middle'>fails without a sound</text></svg>",
       "children": [
         {
           "id": "p-crontab",
-          "at": "A2:B3",
-          "title": "40 jobs, one crontab",
-          "description": "Exports, emails and cleanups on a single server",
+          "at": "E1:F3",
+          "title": "One crontab",
+          "figure": "<svg viewBox='0 0 200 170'><style>.l{stroke:#475569;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.f{fill:#e2e8f0}.a{fill:#3d6aff}.g{fill:#30a46c}.w{fill:#f5a524}.x{fill:#e5484d}.t{fill:#1e293b;font:700 15px sans-serif;text-anchor:middle}.s{fill:#64748b;font:12px sans-serif;text-anchor:middle}@media (prefers-color-scheme:dark){.l{stroke:#a3b1c6}.f{fill:#334155}.t{fill:#f1f5f9}.s{fill:#94a3b8}}</style><rect x='28' y='14' width='144' height='106' rx='8' fill='#1e293b' stroke='#64748b' stroke-width='3'/><path d='M46 34h88' stroke='#86efac' stroke-width='5' stroke-linecap='round'/><path d='M52 46h60' stroke='#f5a524' stroke-width='5' stroke-linecap='round'/><path d='M46 58h96' stroke='#86efac' stroke-width='5' stroke-linecap='round'/><path d='M52 70h70' stroke='#7aa2ff' stroke-width='5' stroke-linecap='round'/><path d='M46 82h84' stroke='#f5a524' stroke-width='5' stroke-linecap='round'/><path d='M52 94h52' stroke='#7aa2ff' stroke-width='5' stroke-linecap='round'/><path d='M46 106h90' stroke='#86efac' stroke-width='5' stroke-linecap='round'/><text class='t' x='100' y='142' style='font-size:16px;text-anchor:middle'>40 jobs, 1 server</text><text class='s' x='100' y='160' style='font-size:13px;text-anchor:middle'>lines from every team</text></svg>",
           "details": "Everything that runs on a schedule lives in one crontab on one machine. Nobody owns it as a whole; each team added its lines over five years."
         },
         {
           "id": "p-silent",
-          "at": "C2:D3",
+          "at": "A1:D6",
           "title": "Failures nobody saw",
-          "description": "A broken export was found by a customer, nine days late",
+          "description": "Nine days late",
+          "figure": "<svg viewBox='0 0 400 300'><style>.l{stroke:#475569;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.f{fill:#e2e8f0}.a{fill:#3d6aff}.g{fill:#30a46c}.w{fill:#f5a524}.x{fill:#e5484d}.t{fill:#1e293b;font:700 15px sans-serif;text-anchor:middle}.s{fill:#64748b;font:12px sans-serif;text-anchor:middle}@media (prefers-color-scheme:dark){.l{stroke:#a3b1c6}.f{fill:#334155}.t{fill:#f1f5f9}.s{fill:#94a3b8}}.n0{animation:n0 12s linear infinite}@keyframes n0{0%,24%{opacity:1}27%,30%{opacity:0}31%,to{opacity:1}}.n1{animation:n1 12s linear infinite}@keyframes n1{0%,24%{opacity:1}27%,36%{opacity:0}37%,to{opacity:1}}.n2{animation:n2 12s linear infinite}@keyframes n2{0%,24%{opacity:1}27%,42%{opacity:0}43%,to{opacity:1}}.n3{animation:n3 12s linear infinite}@keyframes n3{0%,24%{opacity:1}27%,48%{opacity:0}49%,to{opacity:1}}.n4{animation:n4 12s linear infinite}@keyframes n4{0%,24%{opacity:1}27%,54%{opacity:0}55%,to{opacity:1}}.n5{animation:n5 12s linear infinite}@keyframes n5{0%,24%{opacity:1}27%,60%{opacity:0}61%,to{opacity:1}}.n6{animation:n6 12s linear infinite}@keyframes n6{0%,24%{opacity:1}27%,66%{opacity:0}67%,to{opacity:1}}.n7{animation:n7 12s linear infinite}@keyframes n7{0%,24%{opacity:1}27%,72%{opacity:0}73%,to{opacity:1}}.n8{animation:n8 12s linear infinite}@keyframes n8{0%,24%{opacity:1}27%,78%{opacity:0}79%,to{opacity:1}}.cu{animation:cu 12s linear infinite}@keyframes cu{0%,24%{opacity:1}27%,80%{opacity:0}84%,to{opacity:1}}</style><text class='t' x='200' y='42' style='font-size:22px;text-anchor:middle'>The nightly export fails</text><rect class='f l' x='12.0' y='70' width='36' height='64' rx='5'/><text class='s' x='30.0' y='88' style='font-size:15px;text-anchor:middle'>1</text><g class='n0'><path d='M21.0 103l18 18M39.0 103l-18 18' stroke='#e5484d' stroke-width='4' stroke-linecap='round'/></g><rect class='f l' x='54.2' y='70' width='36' height='64' rx='5'/><text class='s' x='72.2' y='88' style='font-size:15px;text-anchor:middle'>2</text><g class='n1'><path d='M63.2 103l18 18M81.2 103l-18 18' stroke='#e5484d' stroke-width='4' stroke-linecap='round'/></g><rect class='f l' x='96.4' y='70' width='36' height='64' rx='5'/><text class='s' x='114.4' y='88' style='font-size:15px;text-anchor:middle'>3</text><g class='n2'><path d='M105.4 103l18 18M123.4 103l-18 18' stroke='#e5484d' stroke-width='4' stroke-linecap='round'/></g><rect class='f l' x='138.6' y='70' width='36' height='64' rx='5'/><text class='s' x='156.6' y='88' style='font-size:15px;text-anchor:middle'>4</text><g class='n3'><path d='M147.6 103l18 18M165.6 103l-18 18' stroke='#e5484d' stroke-width='4' stroke-linecap='round'/></g><rect class='f l' x='180.8' y='70' width='36' height='64' rx='5'/><text class='s' x='198.8' y='88' style='font-size:15px;text-anchor:middle'>5</text><g class='n4'><path d='M189.8 103l18 18M207.8 103l-18 18' stroke='#e5484d' stroke-width='4' stroke-linecap='round'/></g><rect class='f l' x='223.0' y='70' width='36' height='64' rx='5'/><text class='s' x='241.0' y='88' style='font-size:15px;text-anchor:middle'>6</text><g class='n5'><path d='M232.0 103l18 18M250.0 103l-18 18' stroke='#e5484d' stroke-width='4' stroke-linecap='round'/></g><rect class='f l' x='265.2' y='70' width='36' height='64' rx='5'/><text class='s' x='283.2' y='88' style='font-size:15px;text-anchor:middle'>7</text><g class='n6'><path d='M274.2 103l18 18M292.2 103l-18 18' stroke='#e5484d' stroke-width='4' stroke-linecap='round'/></g><rect class='f l' x='307.4' y='70' width='36' height='64' rx='5'/><text class='s' x='325.4' y='88' style='font-size:15px;text-anchor:middle'>8</text><g class='n7'><path d='M316.4 103l18 18M334.4 103l-18 18' stroke='#e5484d' stroke-width='4' stroke-linecap='round'/></g><rect class='f l' x='349.6' y='70' width='36' height='64' rx='5'/><text class='s' x='367.6' y='88' style='font-size:15px;text-anchor:middle'>9</text><g class='n8'><path d='M358.6 103l18 18M376.6 103l-18 18' stroke='#e5484d' stroke-width='4' stroke-linecap='round'/></g><g class='cu'><g transform='translate(26.8 186) scale(1.35)'><circle class='f l' cx='32' cy='16' r='11'/><path class='f l' d='M10 53c0-14 9-21 22-21s22 7 22 21'/></g><rect class='a' x='124' y='176' width='256' height='52' rx='14'/><path class='a' d='M128 200l-16 14 22 2z'/><text x='252' y='209' font-family='sans-serif' font-size='20' font-weight='700' fill='#fff' text-anchor='middle'>Where are our files?</text><text class='s' x='252' y='256' style='font-size:16px;text-anchor:middle'>the customer asked first</text></g></svg>",
           "details": "A cron job that fails writes to a log nobody reads. The nightly export to our biggest customer failed for nine days before they asked where their files were."
         },
         {
           "id": "p-overlap",
-          "at": "E2:F3",
+          "at": "E4:F6",
           "title": "Overlapping runs",
-          "description": "A slow run overlapped the next one and locked tables",
+          "figure": "<svg viewBox='0 0 200 170'><style>.l{stroke:#475569;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.f{fill:#e2e8f0}.a{fill:#3d6aff}.g{fill:#30a46c}.w{fill:#f5a524}.x{fill:#e5484d}.t{fill:#1e293b;font:700 15px sans-serif;text-anchor:middle}.s{fill:#64748b;font:12px sans-serif;text-anchor:middle}@media (prefers-color-scheme:dark){.l{stroke:#a3b1c6}.f{fill:#334155}.t{fill:#f1f5f9}.s{fill:#94a3b8}}</style><path class='l' d='M14 134L188 134M181.1 128.2L188 134L181.1 139.8'/><path class='l' d='M44 126v16M124 126v16'/><text class='s' x='44' y='158' style='font-size:13px;text-anchor:middle'>1 a.m.</text><text class='s' x='124' y='158' style='font-size:13px;text-anchor:middle'>2 a.m.</text><rect class='a' x='44' y='34' width='124' height='28' rx='5'/><text x='60' y='53' font-family='sans-serif' font-size='14' font-weight='700' fill='#fff' text-anchor='start'>run 1</text><rect class='w' x='124' y='78' width='56' height='28' rx='5'/><text x='152' y='97' font-family='sans-serif' font-size='14' font-weight='700' fill='#1e293b' text-anchor='middle'>run 2</text><rect x='124' y='26' width='44' height='98' fill='#e5484d' fill-opacity='.28'/><text class='t' x='146' y='18' style='font-size:14px;text-anchor:middle'>locked</text></svg>",
           "details": "When the invoice job took longer than an hour, the next run started anyway. Two runs locked the same rows and checkout stalled at 2 a.m."
         }
       ]
     },
     {
       "id": "options",
-      "at": "B2:D2",
+      "at": "D1:F3",
       "icon": "2",
       "title": "Three options",
-      "description": "Each one tried for a weekend",
+      "figure": "<svg viewBox='0 0 300 180'><style>.l{stroke:#475569;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.f{fill:#e2e8f0}.a{fill:#3d6aff}.g{fill:#30a46c}.w{fill:#f5a524}.x{fill:#e5484d}.t{fill:#1e293b;font:700 15px sans-serif;text-anchor:middle}.s{fill:#64748b;font:12px sans-serif;text-anchor:middle}@media (prefers-color-scheme:dark){.l{stroke:#a3b1c6}.f{fill:#334155}.t{fill:#f1f5f9}.s{fill:#94a3b8}}</style><g transform='translate(19.2 44) scale(1.15)'><path class='f l' d='M18 46a12 12 0 0 1-1-24 16 16 0 0 1 30-3 13.5 13.5 0 0 1 0 27z'/></g><g transform='translate(113.2 44) scale(1.15)'><rect class='f l' x='2' y='14' width='60' height='28' rx='14'/><circle class='a' cx='18' cy='28' r='6'/><circle class='a' cx='33' cy='28' r='6'/><circle class='a' cx='48' cy='28' r='6'/></g><g transform='translate(207.2 44) scale(1.15)'><path class='f l' d='M12 12v32c0 5 9 8 20 8s20-3 20-8V12'/><ellipse class='f l' cx='32' cy='12' rx='20' ry='8'/><path class='l' d='M12 28c0 5 9 8 20 8s20-3 20-8'/></g><rect x='202' y='30' width='84' height='112' rx='10' fill='none' stroke='#30a46c' stroke-width='4'/><text class='t' x='56' y='130' style='font-size:15px;text-anchor:middle'>hosted</text><text class='t' x='150' y='130' style='font-size:15px;text-anchor:middle'>Redis</text><text class='t' x='244' y='130' style='font-size:15px;text-anchor:middle'>Postgres</text></svg>",
       "children": [
         {
           "id": "o-hosted",
-          "at": "A2:B3",
+          "at": "A1:B6",
           "title": "A hosted queue",
-          "description": "Reliable and managed, but one more service and one more bill",
+          "figure": "<svg viewBox='0 0 200 270'><style>.l{stroke:#475569;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.f{fill:#e2e8f0}.a{fill:#3d6aff}.g{fill:#30a46c}.w{fill:#f5a524}.x{fill:#e5484d}.t{fill:#1e293b;font:700 15px sans-serif;text-anchor:middle}.s{fill:#64748b;font:12px sans-serif;text-anchor:middle}@media (prefers-color-scheme:dark){.l{stroke:#a3b1c6}.f{fill:#334155}.t{fill:#f1f5f9}.s{fill:#94a3b8}}</style><g transform='translate(48.8 22) scale(1.6)'><path class='f l' d='M18 46a12 12 0 0 1-1-24 16 16 0 0 1 30-3 13.5 13.5 0 0 1 0 27z'/></g><text class='t' x='100' y='140' style='font-size:20px;text-anchor:middle'>Hosted</text><g transform='translate(16.56 160.24) scale(0.42)'><circle class='g' cx='32' cy='28' r='23'/><path d='M21 28l8 9 15-17' stroke='#fff' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/></g><text class='s' x='48' y='177' style='font-size:15px;text-anchor:start'>managed</text><g transform='translate(16.56 194.24) scale(0.42)'><circle class='x' cx='32' cy='28' r='23'/><path d='M23 19l18 18M41 19L23 37' stroke='#fff' stroke-width='6' stroke-linecap='round'/></g><text class='s' x='48' y='211' style='font-size:15px;text-anchor:start'>one more service</text><g transform='translate(16.56 228.24) scale(0.42)'><circle class='x' cx='32' cy='28' r='23'/><path d='M23 19l18 18M41 19L23 37' stroke='#fff' stroke-width='6' stroke-linecap='round'/></g><text class='s' x='48' y='245' style='font-size:15px;text-anchor:start'>one more bill</text></svg>",
           "details": "Works well, but every job now needs network access and credentials for a new service, and local development needs an emulator."
         },
         {
           "id": "o-redis",
-          "at": "C2:D3",
+          "at": "C1:D6",
           "title": "Redis and a worker",
-          "description": "Fast and popular, but Redis would hold state we must not lose",
+          "figure": "<svg viewBox='0 0 200 270'><style>.l{stroke:#475569;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.f{fill:#e2e8f0}.a{fill:#3d6aff}.g{fill:#30a46c}.w{fill:#f5a524}.x{fill:#e5484d}.t{fill:#1e293b;font:700 15px sans-serif;text-anchor:middle}.s{fill:#64748b;font:12px sans-serif;text-anchor:middle}@media (prefers-color-scheme:dark){.l{stroke:#a3b1c6}.f{fill:#334155}.t{fill:#f1f5f9}.s{fill:#94a3b8}}</style><g transform='translate(48.8 22) scale(1.6)'><rect class='f l' x='2' y='14' width='60' height='28' rx='14'/><circle class='a' cx='18' cy='28' r='6'/><circle class='a' cx='33' cy='28' r='6'/><circle class='a' cx='48' cy='28' r='6'/></g><text class='t' x='100' y='140' style='font-size:20px;text-anchor:middle'>Redis</text><g transform='translate(16.56 160.24) scale(0.42)'><circle class='g' cx='32' cy='28' r='23'/><path d='M21 28l8 9 15-17' stroke='#fff' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/></g><text class='s' x='48' y='177' style='font-size:15px;text-anchor:start'>fast</text><g transform='translate(16.56 194.24) scale(0.42)'><circle class='g' cx='32' cy='28' r='23'/><path d='M21 28l8 9 15-17' stroke='#fff' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/></g><text class='s' x='48' y='211' style='font-size:15px;text-anchor:start'>popular</text><g transform='translate(16.56 228.24) scale(0.42)'><circle class='x' cx='32' cy='28' r='23'/><path d='M23 19l18 18M41 19L23 37' stroke='#fff' stroke-width='6' stroke-linecap='round'/></g><text class='s' x='48' y='245' style='font-size:15px;text-anchor:start'>not backed up</text></svg>",
           "details": "Our Redis is a cache: we restart it freely and do not back it up. Keeping jobs there would turn a cache into a database."
         },
         {
           "id": "o-postgres",
-          "at": "E2:F3",
-          "title": "A queue in Postgres",
-          "description": "Jobs as rows in the database we already run and back up",
+          "at": "E1:F6",
+          "title": "Queue in Postgres",
+          "figure": "<svg viewBox='0 0 200 270'><style>.l{stroke:#475569;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.f{fill:#e2e8f0}.a{fill:#3d6aff}.g{fill:#30a46c}.w{fill:#f5a524}.x{fill:#e5484d}.t{fill:#1e293b;font:700 15px sans-serif;text-anchor:middle}.s{fill:#64748b;font:12px sans-serif;text-anchor:middle}@media (prefers-color-scheme:dark){.l{stroke:#a3b1c6}.f{fill:#334155}.t{fill:#f1f5f9}.s{fill:#94a3b8}}</style><rect x='5' y='5' width='190' height='260' rx='12' fill='none' stroke='#30a46c' stroke-width='5'/><g transform='translate(48.8 22) scale(1.6)'><path class='f l' d='M12 12v32c0 5 9 8 20 8s20-3 20-8V12'/><ellipse class='f l' cx='32' cy='12' rx='20' ry='8'/><path class='l' d='M12 28c0 5 9 8 20 8s20-3 20-8'/></g><text class='t' x='100' y='140' style='font-size:20px;text-anchor:middle'>Postgres</text><g transform='translate(16.56 160.24) scale(0.42)'><circle class='g' cx='32' cy='28' r='23'/><path d='M21 28l8 9 15-17' stroke='#fff' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/></g><text class='s' x='48' y='177' style='font-size:15px;text-anchor:start'>already running</text><g transform='translate(16.56 194.24) scale(0.42)'><circle class='g' cx='32' cy='28' r='23'/><path d='M21 28l8 9 15-17' stroke='#fff' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/></g><text class='s' x='48' y='211' style='font-size:15px;text-anchor:start'>backed up</text><g transform='translate(16.56 228.24) scale(0.42)'><circle class='g' cx='32' cy='28' r='23'/><path d='M21 28l8 9 15-17' stroke='#fff' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/></g><text class='s' x='48' y='245' style='font-size:15px;text-anchor:start'>one transaction</text></svg>",
           "details": "Workers take the next job with `SELECT … FOR UPDATE SKIP LOCKED`. No new service; a job and the data it changes commit in one transaction."
         }
       ]
     },
     {
       "id": "choice",
-      "at": "C3:E3",
+      "at": "A4:C6",
       "icon": "3",
       "title": "The choice",
-      "description": "A queue in our own database",
+      "figure": "<svg viewBox='0 0 300 180'><style>.l{stroke:#475569;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.f{fill:#e2e8f0}.a{fill:#3d6aff}.g{fill:#30a46c}.w{fill:#f5a524}.x{fill:#e5484d}.t{fill:#1e293b;font:700 15px sans-serif;text-anchor:middle}.s{fill:#64748b;font:12px sans-serif;text-anchor:middle}@media (prefers-color-scheme:dark){.l{stroke:#a3b1c6}.f{fill:#334155}.t{fill:#f1f5f9}.s{fill:#94a3b8}}</style><rect class='g' x='34' y='26' width='120' height='22' rx='5'/><rect class='a' x='34' y='54' width='120' height='22' rx='5'/><rect class='w' x='34' y='82' width='120' height='22' rx='5'/><rect class='f l' x='34' y='110' width='120' height='22' rx='5'/><path class='l' d='M168 78L196 78M189.1 72.2L196 78L189.1 83.8'/><g transform='translate(196.4 42) scale(1.3)'><circle cx='32' cy='28' r='19' fill='none' stroke='#8e8e93' stroke-width='9' stroke-dasharray='9 5.92'/><circle class='f l' cx='32' cy='28' r='16'/><circle class='a' cx='32' cy='28' r='6'/></g><text class='t' x='150' y='164' style='font-size:19px;text-anchor:middle'>every job is a row</text></svg>",
       "children": [
         {
           "id": "c-how",
-          "at": "A2:B3",
+          "at": "A1:D6",
           "title": "How it works",
-          "description": "A jobs table, a scheduler that adds rows, workers that take them",
+          "description": "One row per worker",
+          "figure": "<svg viewBox='0 0 400 300'><style>.l{stroke:#475569;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.f{fill:#e2e8f0}.a{fill:#3d6aff}.g{fill:#30a46c}.w{fill:#f5a524}.x{fill:#e5484d}.t{fill:#1e293b;font:700 15px sans-serif;text-anchor:middle}.s{fill:#64748b;font:12px sans-serif;text-anchor:middle}@media (prefers-color-scheme:dark){.l{stroke:#a3b1c6}.f{fill:#334155}.t{fill:#f1f5f9}.s{fill:#94a3b8}}.v1{animation:v1 10s ease-in-out infinite}.v2{animation:v2 10s ease-in-out infinite}.h1{animation:h1 10s linear infinite}.h2{animation:h2 10s linear infinite}@keyframes v1{0%,22%{opacity:1;transform:translate(276px,83px)}27%,32%{opacity:1;transform:translate(322px,83px)}42%,to{opacity:1;transform:translate(276px,83px)}}@keyframes v2{0%,22%{opacity:1;transform:translate(276px,131px)}27%,48%{opacity:1;transform:translate(322px,227px)}58%,64%{opacity:1;transform:translate(304px,83px)}72%,to{opacity:1;transform:translate(276px,131px)}}@keyframes h1{0%,22%{opacity:1}24%,41%{opacity:0}43%,to{opacity:1}}@keyframes h2{0%,22%{opacity:1}24%,71%{opacity:0}73%,to{opacity:1}}</style><g transform='translate(11.2 118) scale(1.15)'><circle class='f l' cx='32' cy='28' r='24'/><path class='l' d='M32 13v15l10 7'/></g><text class='t' x='48' y='206' style='font-size:14px;text-anchor:middle'>Scheduler</text><path class='l' d='M88 150h14M96 144l7 6-7 6'/><text class='t' x='186' y='46' style='font-size:19px;text-anchor:middle'>jobs table</text><rect class='f l' x='114' y='64' width='144' height='38' rx='5'/><rect class='f l' x='114' y='112' width='144' height='38' rx='5'/><rect class='f l' x='114' y='160' width='144' height='38' rx='5'/><rect class='f l' x='114' y='208' width='144' height='38' rx='5'/><text class='s' x='186' y='89' style='font-size:16px;text-anchor:middle'>export</text><text class='s' x='186' y='137' style='font-size:16px;text-anchor:middle'>invoices</text><text class='s' x='186' y='185' style='font-size:16px;text-anchor:middle'>emails</text><text class='s' x='186' y='233' style='font-size:16px;text-anchor:middle'>cleanup</text><rect class='a h1' x='114' y='64' width='144' height='38' rx='5'/><rect class='w h2' x='114' y='112' width='144' height='38' rx='5'/><g class='h1'><text x='186' y='89' font-family='sans-serif' font-size='16' font-weight='700' fill='#fff' text-anchor='middle'>export</text></g><g class='h2'><text x='186' y='137' font-family='sans-serif' font-size='16' font-weight='700' fill='#1e293b' text-anchor='middle'>invoices</text></g><g transform='translate(326.4 52) scale(1.05)'><circle cx='32' cy='28' r='19' fill='none' stroke='#8e8e93' stroke-width='9' stroke-dasharray='9 5.92'/><circle class='f l' cx='32' cy='28' r='16'/><circle class='a' cx='32' cy='28' r='6'/></g><text class='t' x='358' y='130' style='font-size:14px;text-anchor:middle'>Worker 1</text><g transform='translate(326.4 188) scale(1.05)'><circle cx='32' cy='28' r='19' fill='none' stroke='#8e8e93' stroke-width='9' stroke-dasharray='9 5.92'/><circle class='f l' cx='32' cy='28' r='16'/><circle class='a' cx='32' cy='28' r='6'/></g><text class='t' x='358' y='266' style='font-size:14px;text-anchor:middle'>Worker 2</text><g class='v1'><circle class='a' r='12'/><text x='0' y='5' font-family='sans-serif' font-size='14' font-weight='700' fill='#fff' text-anchor='middle'>1</text></g><g class='v2'><circle class='w' r='12'/><text x='0' y='5' font-family='sans-serif' font-size='14' font-weight='700' fill='#1e293b' text-anchor='middle'>2</text></g><text class='s' x='186' y='284' style='font-size:16px;text-anchor:middle'>a held row is skipped</text></svg>",
           "details": "```sql\nSELECT * FROM jobs\nWHERE run_at <= now() AND state = 'ready'\nORDER BY run_at\nLIMIT 1\nFOR UPDATE SKIP LOCKED;\n```\n\nThe scheduler only inserts rows; any number of workers can take them."
         },
         {
           "id": "c-retry",
-          "at": "C2:D3",
-          "title": "Retries and dead jobs",
-          "description": "Three tries with back-off, then an alert with the error",
-          "details": "A failed job is retried after 1, 5 and 30 minutes. After the third failure it is marked dead, and the on-call channel gets the job name and the error."
+          "at": "E1:F3",
+          "title": "Retries, then dead",
+          "figure": "<svg viewBox='0 0 200 170'><style>.l{stroke:#475569;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.f{fill:#e2e8f0}.a{fill:#3d6aff}.g{fill:#30a46c}.w{fill:#f5a524}.x{fill:#e5484d}.t{fill:#1e293b;font:700 15px sans-serif;text-anchor:middle}.s{fill:#64748b;font:12px sans-serif;text-anchor:middle}@media (prefers-color-scheme:dark){.l{stroke:#a3b1c6}.f{fill:#334155}.t{fill:#f1f5f9}.s{fill:#94a3b8}}</style><path class='l' d='M16 48h138'/><circle class='x' cx='24' cy='48' r='11'/><path d='M20 44l8 8M28 44l-8 8' stroke='#fff' stroke-width='3' stroke-linecap='round'/><circle class='x' cx='70' cy='48' r='11'/><path d='M66 44l8 8M74 44l-8 8' stroke='#fff' stroke-width='3' stroke-linecap='round'/><circle class='x' cx='116' cy='48' r='11'/><path d='M112 44l8 8M120 44l-8 8' stroke='#fff' stroke-width='3' stroke-linecap='round'/><circle class='x' cx='162' cy='48' r='11'/><path d='M158 44l8 8M166 44l-8 8' stroke='#fff' stroke-width='3' stroke-linecap='round'/><text class='s' x='47' y='28' style='font-size:14px;text-anchor:middle'>1</text><text class='s' x='93' y='28' style='font-size:14px;text-anchor:middle'>5</text><text class='s' x='139' y='28' style='font-size:14px;text-anchor:middle'>30 min</text><path class='l' d='M162 64v14'/><g transform='translate(132.8 82) scale(0.85)'><path class='f l' d='M12 42c6-5 5-12 6-20a14 14 0 0 1 28 0c1 8 0 15 6 20z'/><path class='l' d='M27 49c2 4 8 4 10 0'/><circle class='x' cx='46' cy='11' r='7'/></g><text class='t' x='70' y='108' style='font-size:15px;text-anchor:middle'>then on call</text><text class='s' x='70' y='128' style='font-size:13px;text-anchor:middle'>name and error</text></svg>",
+          "details": "A failed job is retried after 1, 5 and 30 minutes. If the third retry fails too, the job is marked dead, and the on-call channel gets the job name and the error."
         },
         {
           "id": "c-move",
-          "at": "E2:F3",
+          "at": "E4:F6",
           "title": "Moving job by job",
-          "description": "One job a day, the noisiest first; cron kept as a fallback",
+          "figure": "<svg viewBox='0 0 200 170'><style>.l{stroke:#475569;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.f{fill:#e2e8f0}.a{fill:#3d6aff}.g{fill:#30a46c}.w{fill:#f5a524}.x{fill:#e5484d}.t{fill:#1e293b;font:700 15px sans-serif;text-anchor:middle}.s{fill:#64748b;font:12px sans-serif;text-anchor:middle}@media (prefers-color-scheme:dark){.l{stroke:#a3b1c6}.f{fill:#334155}.t{fill:#f1f5f9}.s{fill:#94a3b8}}</style><rect class='f l' x='16' y='16' width='168' height='30' rx='5'/><text class='s' x='30' y='36' style='font-size:14px;text-anchor:start'># noisiest job</text><g transform='translate(151.2 19.8) scale(0.4)'><circle class='g' cx='32' cy='28' r='23'/><path d='M21 28l8 9 15-17' stroke='#fff' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/></g><rect class='f l' x='16' y='54' width='168' height='30' rx='5'/><text class='t' x='30' y='74' style='font-size:14px;text-anchor:start'>next job</text><path class='l' d='M148 69L172 69M165.1 63.2L172 69L165.1 74.8'/><rect class='f l' x='16' y='92' width='168' height='30' rx='5'/><text class='t' x='30' y='112' style='font-size:14px;text-anchor:start'>next job</text><text class='t' x='100' y='150' style='font-size:16px;text-anchor:middle'>one job a day</text></svg>",
           "details": "Each job moved on its own day, with its cron line commented out, not deleted, for two weeks. Nothing had to be rolled back."
         }
       ]
     },
     {
       "id": "later",
-      "at": "D4:F4",
+      "at": "D4:F6",
       "icon": "4",
       "title": "Six months later",
-      "description": "Failures seen in minutes",
+      "figure": "<svg viewBox='0 0 300 180'><style>.l{stroke:#475569;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.f{fill:#e2e8f0}.a{fill:#3d6aff}.g{fill:#30a46c}.w{fill:#f5a524}.x{fill:#e5484d}.t{fill:#1e293b;font:700 15px sans-serif;text-anchor:middle}.s{fill:#64748b;font:12px sans-serif;text-anchor:middle}@media (prefers-color-scheme:dark){.l{stroke:#a3b1c6}.f{fill:#334155}.t{fill:#f1f5f9}.s{fill:#94a3b8}}</style><g transform='translate(21.2 34) scale(1.4)'><path class='f l' d='M16 3h22l12 12v38H16z'/><path class='l' d='M38 3v12h12M24 27h18M24 36h18M24 45h10'/></g><path d='M87 43l18 18M105 43l-18 18' stroke='#e5484d' stroke-width='5' stroke-linecap='round'/><path class='l' d='M122 74L172 74M165.1 68.2L172 74L165.1 79.8'/><g transform='translate(181.2 34) scale(1.4)'><path class='f l' d='M12 42c6-5 5-12 6-20a14 14 0 0 1 28 0c1 8 0 15 6 20z'/><path class='l' d='M27 49c2 4 8 4 10 0'/><circle class='x' cx='46' cy='11' r='7'/></g><text class='t' x='70' y='144' style='font-size:16px;text-anchor:middle'>found in days</text><text class='t' x='226' y='144' style='font-size:16px;text-anchor:middle'>in minutes</text></svg>",
       "children": [
         {
           "id": "l-minutes",
-          "at": "A2:B3",
+          "at": "A1:D6",
           "title": "Failures in minutes",
-          "description": "Every failed job reaches the on-call channel",
+          "description": "Median time",
+          "figure": "<svg viewBox='0 0 400 300'><style>.l{stroke:#475569;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.f{fill:#e2e8f0}.a{fill:#3d6aff}.g{fill:#30a46c}.w{fill:#f5a524}.x{fill:#e5484d}.t{fill:#1e293b;font:700 15px sans-serif;text-anchor:middle}.s{fill:#64748b;font:12px sans-serif;text-anchor:middle}@media (prefers-color-scheme:dark){.l{stroke:#a3b1c6}.f{fill:#334155}.t{fill:#f1f5f9}.s{fill:#94a3b8}}.br{transform-box:fill-box;transform-origin:bottom;animation:br 9s ease-out infinite}@keyframes br{0%,26%{transform:scaleY(1)}28%{transform:scaleY(0)}70%,to{transform:scaleY(1)}}.dy{animation:dy 9s linear infinite}@keyframes dy{0%,26%{opacity:1}28%,60%{opacity:0}68%,to{opacity:1}}</style><path class='l' d='M50 24v216h320'/><rect class='x br' x='90' y='40' width='110' height='198' rx='5'/><rect class='g' x='250' y='228' width='90' height='10' rx='2'/><g class='dy'><text x='145' y='150' font-family='sans-serif' font-size='28' font-weight='700' fill='#fff' text-anchor='middle'>days</text></g><text class='t' x='295' y='212' style='font-size:26px;text-anchor:middle'>&lt; 10 min</text><text class='t' x='145' y='266' style='font-size:19px;text-anchor:middle'>cron</text><text class='t' x='295' y='266' style='font-size:19px;text-anchor:middle'>queue</text><text class='s' x='210' y='292' style='font-size:13px;text-anchor:middle'>not to scale</text></svg>",
           "details": "The median time from a failure to someone looking at it went from days (when a customer noticed) to under ten minutes."
         },
         {
           "id": "l-nights",
-          "at": "C2:D3",
+          "at": "E1:F3",
           "title": "Quieter nights",
-          "description": "No more overlapping runs: one worker per job at a time",
+          "figure": "<svg viewBox='0 0 200 170'><style>.l{stroke:#475569;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.f{fill:#e2e8f0}.a{fill:#3d6aff}.g{fill:#30a46c}.w{fill:#f5a524}.x{fill:#e5484d}.t{fill:#1e293b;font:700 15px sans-serif;text-anchor:middle}.s{fill:#64748b;font:12px sans-serif;text-anchor:middle}@media (prefers-color-scheme:dark){.l{stroke:#a3b1c6}.f{fill:#334155}.t{fill:#f1f5f9}.s{fill:#94a3b8}}</style><g transform='translate(62 16) scale(1.2)'><path class='w' d='M40 4a24 24 0 1 0 20 36A20 20 0 0 1 40 4z'/></g><text class='t' x='100' y='122' style='font-size:16px;text-anchor:middle'>no locked tables</text><text class='s' x='100' y='144' style='font-size:14px;text-anchor:middle'>one worker per job</text></svg>",
           "details": "Overlaps are impossible by design: a running job holds its row. Night pages about locked tables stopped."
         },
         {
           "id": "l-again",
-          "at": "E2:F3",
-          "title": "What we would do again",
-          "description": "Start with the noisiest job, keep the old path for a while",
-          "details": "Moving one job a day kept every change small enough to explain in a sentence. The table of jobs became the documentation nobody wrote before."
+          "at": "E4:F6",
+          "title": "Do it again",
+          "figure": "<svg viewBox='0 0 200 170'><style>.l{stroke:#475569;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.f{fill:#e2e8f0}.a{fill:#3d6aff}.g{fill:#30a46c}.w{fill:#f5a524}.x{fill:#e5484d}.t{fill:#1e293b;font:700 15px sans-serif;text-anchor:middle}.s{fill:#64748b;font:12px sans-serif;text-anchor:middle}@media (prefers-color-scheme:dark){.l{stroke:#a3b1c6}.f{fill:#334155}.t{fill:#f1f5f9}.s{fill:#94a3b8}}</style><rect class='a' x='24' y='96' width='38' height='22' rx='0'/><rect class='a' x='62' y='74' width='38' height='44' rx='0'/><rect class='a' x='100' y='52' width='38' height='66' rx='0'/><rect class='g' x='138' y='30' width='38' height='88' rx='0'/><text class='t' x='100' y='144' style='font-size:16px;text-anchor:middle'>small steps</text><text class='s' x='100' y='163' style='font-size:13px;text-anchor:middle'>the old path kept</text></svg>",
+          "details": "Start with the noisiest job and keep the old path for a while. Moving one job a day kept every change small enough to explain in a sentence. The table of jobs became the documentation nobody wrote before."
+        }
+      ]
+    }
+  ],
+  "journeys": [
+    {
+      "id": "talk",
+      "title": "The talk",
+      "description": "Six screens with speaker notes",
+      "steps": [
+        {
+          "label": "From cron jobs to a job queue",
+          "notes": "Four parts: what went wrong, what we tried, what we chose and what it changed."
+        },
+        {
+          "in": "problem",
+          "label": "Nobody saw it fail",
+          "notes": "The nightly export to our biggest customer failed for nine days. The log said so, but nobody reads it.\n\n40 jobs sat in one crontab on one server, and nobody owned it. One slow invoice run overlapped the next and checkout stalled at 2 a.m."
+        },
+        {
+          "in": "options",
+          "label": "Three options, a weekend each",
+          "notes": "All three work. Hosted means one more service and one more bill. Our Redis is a cache: we restart it freely. Postgres already runs and is backed up."
+        },
+        {
+          "in": "choice",
+          "label": "Every job is a row",
+          "notes": "Watch worker 2: the first row is held, so it skips to the next one.\n\nThree retries, then the on-call channel hears about it. We moved one job a day, the noisiest first, with the cron lines only commented out."
+        },
+        {
+          "in": "c-how",
+          "label": "The one query behind it",
+          "notes": "`SKIP LOCKED` is the whole trick: any number of workers can run this query at once."
+        },
+        {
+          "in": "later",
+          "label": "Six months later",
+          "notes": "From days to under ten minutes, and no more night pages about locked tables.\n\nWhat we would do again: small steps, with the old path kept for a while."
         }
       ]
     }

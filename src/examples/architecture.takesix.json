@@ -1,227 +1,227 @@
 {
-  "takesix": "1.0",
+  "takesix": "1.3",
   "title": "SaaS web app architecture",
-  "description": "A typical web product, layer by layer: a request goes from top to bottom, operations beside. Click a block to see its parts",
+  "description": "A typical web product, layer by layer: a request goes from top to bottom, operations beside",
+  "meta": {
+    "takesix.mode": "show"
+  },
   "blocks": [
     {
       "id": "clients",
-      "at": "B1:C1",
-      "icon": "🖥",
+      "at": "A1:C1",
       "title": "Clients",
       "description": "Web, mobile and partner apps",
+      "figure": "<svg viewBox='0 0 440 84'><style>.l{stroke:#475569;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.f{fill:#e2e8f0}.a{fill:#3d6aff}.g{fill:#30a46c}.w{fill:#f5a524}.x{fill:#e5484d}.t{fill:#1e293b;font:700 15px sans-serif;text-anchor:middle}.s{fill:#64748b;font:12px sans-serif;text-anchor:middle}@media (prefers-color-scheme:dark){.l{stroke:#a3b1c6}.f{fill:#334155}.t{fill:#f1f5f9}.s{fill:#94a3b8}}</style><text class='t' x='12' y='44' style='font-size:20px;text-anchor:start'>Clients</text><g transform='translate(124.53333333333335 4) scale(0.9)'><rect class='f l' x='4' y='6' width='56' height='44' rx='5'/><path class='l' d='M4 18h56'/><circle class='x' cx='12' cy='12' r='2.5'/><circle class='w' cx='20' cy='12' r='2.5'/><circle class='g' cx='28' cy='12' r='2.5'/></g><text class='s' x='153.33333333333334' y='76' style='font-size:14px;text-anchor:middle'>web</text><g transform='translate(239.2 4) scale(0.9)'><rect class='f l' x='19' y='2' width='26' height='52' rx='6'/><path class='l' d='M29 46h6'/></g><text class='s' x='268.0' y='76' style='font-size:14px;text-anchor:middle'>mobile</text><g transform='translate(353.8666666666667 4) scale(0.9)'><circle class='f l' cx='18' cy='28' r='13'/><circle class='a' cx='18' cy='28' r='4.5'/><path class='l' d='M31 28h29v10M49 28v8'/></g><text class='s' x='382.6666666666667' y='76' style='font-size:14px;text-anchor:middle'>partners</text></svg>",
       "children": [
         {
           "id": "client-web",
-          "at": "A3:B3",
-          "icon": "◧",
+          "at": "A3:B4",
           "title": "Web app",
-          "description": "React single-page app",
+          "figure": "<svg viewBox='0 0 160 96'><style>.l{stroke:#475569;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.f{fill:#e2e8f0}.a{fill:#3d6aff}.g{fill:#30a46c}.w{fill:#f5a524}.x{fill:#e5484d}.t{fill:#1e293b;font:700 15px sans-serif;text-anchor:middle}.s{fill:#64748b;font:12px sans-serif;text-anchor:middle}@media (prefers-color-scheme:dark){.l{stroke:#a3b1c6}.f{fill:#334155}.t{fill:#f1f5f9}.s{fill:#94a3b8}}</style><g transform='translate(48 6)'><rect class='f l' x='4' y='6' width='56' height='44' rx='5'/><path class='l' d='M4 18h56'/><circle class='x' cx='12' cy='12' r='2.5'/><circle class='w' cx='20' cy='12' r='2.5'/><circle class='g' cx='28' cy='12' r='2.5'/></g><text class='t' x='80' y='84'>React</text></svg>",
           "details": "Built and deployed to the CDN as static files. Talks to the API over HTTPS with a session cookie. It uses the same public API as every other client, with no private shortcuts."
         },
         {
           "id": "client-mobile",
-          "at": "C3:D3",
-          "icon": "▯",
+          "at": "C3:D4",
           "title": "Mobile apps",
-          "description": "iOS and Android",
+          "figure": "<svg viewBox='0 0 160 96'><style>.l{stroke:#475569;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.f{fill:#e2e8f0}.a{fill:#3d6aff}.g{fill:#30a46c}.w{fill:#f5a524}.x{fill:#e5484d}.t{fill:#1e293b;font:700 15px sans-serif;text-anchor:middle}.s{fill:#64748b;font:12px sans-serif;text-anchor:middle}@media (prefers-color-scheme:dark){.l{stroke:#a3b1c6}.f{fill:#334155}.t{fill:#f1f5f9}.s{fill:#94a3b8}}</style><g transform='translate(48 6)'><rect class='f l' x='19' y='2' width='26' height='52' rx='6'/><path class='l' d='M29 46h6'/></g><text class='t' x='80' y='84'>iOS and Android</text></svg>",
           "details": "Native apps with OAuth tokens. Push notifications come from the notification worker."
         },
         {
           "id": "client-partners",
-          "at": "E3:F3",
-          "icon": "⇄",
+          "at": "E3:F4",
           "title": "Partner API",
-          "description": "Integrations with API keys",
+          "figure": "<svg viewBox='0 0 160 96'><style>.l{stroke:#475569;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.f{fill:#e2e8f0}.a{fill:#3d6aff}.g{fill:#30a46c}.w{fill:#f5a524}.x{fill:#e5484d}.t{fill:#1e293b;font:700 15px sans-serif;text-anchor:middle}.s{fill:#64748b;font:12px sans-serif;text-anchor:middle}@media (prefers-color-scheme:dark){.l{stroke:#a3b1c6}.f{fill:#334155}.t{fill:#f1f5f9}.s{fill:#94a3b8}}</style><g transform='translate(48 6) scale(1)'><circle class='f l' cx='18' cy='28' r='13'/><circle class='a' cx='18' cy='28' r='4.5'/><path class='l' d='M31 28h29v10M49 28v8'/></g><text class='t' x='80' y='84' style='font-size:15px;text-anchor:middle'>API key</text></svg>",
           "details": "Partners call the same REST API with an API key per workspace. Rate limits are stricter than for first-party clients."
         }
       ]
     },
     {
       "id": "platform",
-      "icon": "⬡",
+      "at": "A3:C4",
       "title": "Platform",
-      "description": "Edge in front, application services behind",
+      "description": "Edge in front, application behind",
+      "figure": "<svg viewBox='0 0 340 150'><style>.l{stroke:#475569;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.f{fill:#e2e8f0}.a{fill:#3d6aff}.g{fill:#30a46c}.w{fill:#f5a524}.x{fill:#e5484d}.t{fill:#1e293b;font:700 15px sans-serif;text-anchor:middle}.s{fill:#64748b;font:12px sans-serif;text-anchor:middle}@media (prefers-color-scheme:dark){.l{stroke:#a3b1c6}.f{fill:#334155}.t{fill:#f1f5f9}.s{fill:#94a3b8}}</style><g transform='translate(16.8 32) scale(1.35)'><path class='f l' d='M32 3l22 8v16c0 14-9 22-22 27C19 49 10 41 10 27V11z'/><path d='M22 28l8 8 13-15' stroke='#30a46c' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></g><text class='t' x='60' y='130' style='font-size:15px;text-anchor:middle'>edge</text><rect x='128' y='10' width='204' height='130' rx='10' fill='none' stroke='#8e8e93' stroke-width='3' stroke-dasharray='8 6'/><g transform='translate(148 34) scale(1)'><rect class='f l' x='10' y='4' width='44' height='20' rx='4'/><rect class='f l' x='10' y='30' width='44' height='20' rx='4'/><circle class='g' cx='20' cy='14' r='3.5'/><circle class='g' cx='20' cy='40' r='3.5'/><path class='l' d='M32 14h13M32 40h13'/></g><g transform='translate(248 34) scale(1)'><circle cx='32' cy='28' r='19' fill='none' stroke='#8e8e93' stroke-width='9' stroke-dasharray='9 5.92'/><circle class='f l' cx='32' cy='28' r='16'/><circle class='a' cx='32' cy='28' r='6'/></g><text class='t' x='180' y='112' style='font-size:15px;text-anchor:middle'>services</text><text class='t' x='280' y='112' style='font-size:15px;text-anchor:middle'>jobs</text><text class='s' x='230' y='131' style='font-size:13px;text-anchor:middle'>private network</text></svg>",
       "children": [
         {
           "id": "edge",
-          "at": "C2:D2",
-          "icon": "⛨",
+          "at": "A1:B2",
           "title": "Edge",
-          "description": "CDN, firewall, API gateway",
+          "description": "The only way in from the internet",
+          "figure": "<svg viewBox='0 0 160 96'><style>.l{stroke:#475569;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.f{fill:#e2e8f0}.a{fill:#3d6aff}.g{fill:#30a46c}.w{fill:#f5a524}.x{fill:#e5484d}.t{fill:#1e293b;font:700 15px sans-serif;text-anchor:middle}.s{fill:#64748b;font:12px sans-serif;text-anchor:middle}@media (prefers-color-scheme:dark){.l{stroke:#a3b1c6}.f{fill:#334155}.t{fill:#f1f5f9}.s{fill:#94a3b8}}</style><g transform='translate(48 6)'><path class='f l' d='M32 3l22 8v16c0 14-9 22-22 27C19 49 10 41 10 27V11z'/><path d='M22 28l8 8 13-15' stroke='#30a46c' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></g><text class='t' x='80' y='84' style='font-size:13px'>Firewall, gateway</text></svg>",
           "children": [
             {
               "id": "edge-cdn",
-              "at": "A3:B3",
-              "icon": "◎",
+              "at": "A2:B5",
               "title": "CDN",
-              "description": "Static files and caching",
+              "figure": "<svg viewBox='0 0 200 200'><style>.l{stroke:#475569;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.f{fill:#e2e8f0}.a{fill:#3d6aff}.g{fill:#30a46c}.w{fill:#f5a524}.x{fill:#e5484d}.t{fill:#1e293b;font:700 15px sans-serif;text-anchor:middle}.s{fill:#64748b;font:12px sans-serif;text-anchor:middle}@media (prefers-color-scheme:dark){.l{stroke:#a3b1c6}.f{fill:#334155}.t{fill:#f1f5f9}.s{fill:#94a3b8}}</style><g transform='translate(56.8 44) scale(1.35)'><circle class='f l' cx='32' cy='28' r='24'/><ellipse class='l' cx='32' cy='28' rx='10' ry='24'/><path class='l' d='M8 28h48'/></g><g transform='translate(10 10) scale(0.62)'><path class='f l' d='M16 3h22l12 12v38H16z'/><path class='l' d='M38 3v12h12M24 27h18M24 36h18M24 45h10'/></g><g transform='translate(150 10) scale(0.62)'><path class='f l' d='M16 3h22l12 12v38H16z'/><path class='l' d='M38 3v12h12M24 27h18M24 36h18M24 45h10'/></g><g transform='translate(10 104) scale(0.62)'><path class='f l' d='M16 3h22l12 12v38H16z'/><path class='l' d='M38 3v12h12M24 27h18M24 36h18M24 45h10'/></g><g transform='translate(150 104) scale(0.62)'><path class='f l' d='M16 3h22l12 12v38H16z'/><path class='l' d='M38 3v12h12M24 27h18M24 36h18M24 45h10'/></g><text class='t' x='100' y='176' style='font-size:15px;text-anchor:middle'>static files, cached</text></svg>",
               "details": "Serves the web app and public images. Cache keys include the build hash, so a deploy never serves stale code."
             },
             {
               "id": "edge-waf",
-              "at": "C3:D3",
-              "icon": "⛨",
+              "at": "C2:D5",
               "title": "Firewall",
-              "description": "WAF and bot protection",
+              "figure": "<svg viewBox='0 0 200 200'><style>.l{stroke:#475569;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.f{fill:#e2e8f0}.a{fill:#3d6aff}.g{fill:#30a46c}.w{fill:#f5a524}.x{fill:#e5484d}.t{fill:#1e293b;font:700 15px sans-serif;text-anchor:middle}.s{fill:#64748b;font:12px sans-serif;text-anchor:middle}@media (prefers-color-scheme:dark){.l{stroke:#a3b1c6}.f{fill:#334155}.t{fill:#f1f5f9}.s{fill:#94a3b8}}</style><g transform='translate(68.8 40) scale(1.6)'><path class='f l' d='M32 3l22 8v16c0 14-9 22-22 27C19 49 10 41 10 27V11z'/><path d='M22 28l8 8 13-15' stroke='#30a46c' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></g><path d='M26 40l16 16M42 40l-16 16' stroke='#e5484d' stroke-width='4' stroke-linecap='round'/><path d='M26 80l16 16M42 80l-16 16' stroke='#e5484d' stroke-width='4' stroke-linecap='round'/><path class='l' d='M50 48h14M50 88h14'/><circle class='a' cx='34' cy='128' r='8'/><path d='M48 128h30M160 128h30M184 122l6 6-6 6' fill='none' stroke='#3d6aff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/><text class='t' x='100' y='176' style='font-size:15px;text-anchor:middle'>bots, attacks</text></svg>",
               "details": "Blocks known attack patterns and abusive bots before they reach the gateway."
             },
             {
               "id": "edge-gateway",
-              "at": "E3:F3",
-              "icon": "⇶",
+              "at": "E2:F5",
               "title": "API gateway",
-              "description": "Routing, rate limits, auth check",
+              "figure": "<svg viewBox='0 0 200 200'><style>.l{stroke:#475569;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.f{fill:#e2e8f0}.a{fill:#3d6aff}.g{fill:#30a46c}.w{fill:#f5a524}.x{fill:#e5484d}.t{fill:#1e293b;font:700 15px sans-serif;text-anchor:middle}.s{fill:#64748b;font:12px sans-serif;text-anchor:middle}@media (prefers-color-scheme:dark){.l{stroke:#a3b1c6}.f{fill:#334155}.t{fill:#f1f5f9}.s{fill:#94a3b8}}</style><g transform='translate(16.8 56) scale(1.1)'><path class='l' d='M20 26V17a12 12 0 0 1 24 0v9'/><rect class='f l' x='12' y='26' width='40' height='27' rx='5'/><circle class='a' cx='32' cy='39' r='4.5'/></g><path class='l' d='M92 86h14M106 86C122 86 118 40 138 40M106 86h32M106 86c16 0 12 46 32 46'/><rect class='f l' x='142' y='26' width='44' height='28' rx='5'/><circle class='g' cx='154' cy='40' r='4'/><rect class='f l' x='142' y='72' width='44' height='28' rx='5'/><circle class='g' cx='154' cy='86' r='4'/><rect class='f l' x='142' y='118' width='44' height='28' rx='5'/><circle class='g' cx='154' cy='132' r='4'/><text class='t' x='100' y='176' style='font-size:15px;text-anchor:middle'>one way in</text></svg>",
               "details": "The only way in from the internet: everything behind it lives in a private network.\n\n- Routes `/api/*` to the services\n- Rate limits per user and per API key\n- Rejects requests without a valid session or token, so services can trust the caller"
             }
           ]
         },
         {
           "id": "services",
-          "at": "C4:D4",
-          "icon": "⬡",
+          "at": "E1:F2",
           "title": "Application",
           "description": "Services and background jobs",
+          "figure": "<svg viewBox='0 0 160 96'><style>.l{stroke:#475569;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.f{fill:#e2e8f0}.a{fill:#3d6aff}.g{fill:#30a46c}.w{fill:#f5a524}.x{fill:#e5484d}.t{fill:#1e293b;font:700 15px sans-serif;text-anchor:middle}.s{fill:#64748b;font:12px sans-serif;text-anchor:middle}@media (prefers-color-scheme:dark){.l{stroke:#a3b1c6}.f{fill:#334155}.t{fill:#f1f5f9}.s{fill:#94a3b8}}</style><g transform='translate(48 6)'><rect class='f l' x='10' y='4' width='44' height='20' rx='4'/><rect class='f l' x='10' y='30' width='44' height='20' rx='4'/><circle class='g' cx='20' cy='14' r='3.5'/><circle class='g' cx='20' cy='40' r='3.5'/><path class='l' d='M32 14h13M32 40h13'/></g><text class='t' x='80' y='84' style='font-size:13px'>Core, auth, billing</text></svg>",
           "children": [
             {
               "id": "svc-billing",
-              "at": "A2:B2",
-              "icon": "💳",
+              "at": "A1:B2",
               "title": "Billing",
-              "description": "Plans and payments via Stripe",
+              "description": "Plans",
+              "figure": "<svg viewBox='0 0 160 96'><style>.l{stroke:#475569;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.f{fill:#e2e8f0}.a{fill:#3d6aff}.g{fill:#30a46c}.w{fill:#f5a524}.x{fill:#e5484d}.t{fill:#1e293b;font:700 15px sans-serif;text-anchor:middle}.s{fill:#64748b;font:12px sans-serif;text-anchor:middle}@media (prefers-color-scheme:dark){.l{stroke:#a3b1c6}.f{fill:#334155}.t{fill:#f1f5f9}.s{fill:#94a3b8}}</style><g transform='translate(48 6)'><rect class='f l' x='4' y='9' width='56' height='38' rx='5'/><path d='M4 21h56' stroke='#3d6aff' stroke-width='7'/><path class='l' d='M12 37h14'/></g><text class='t' x='80' y='84'>Stripe</text></svg>",
               "details": "Handles Stripe webhooks and keeps the current plan of each workspace. The core API asks it for limits."
             },
             {
               "id": "svc-core",
-              "at": "E2:F2",
-              "icon": "⬡",
+              "at": "E1:F2",
               "title": "Core API",
-              "description": "Workspaces, projects, users",
+              "description": "Projects",
+              "figure": "<svg viewBox='0 0 160 96'><style>.l{stroke:#475569;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.f{fill:#e2e8f0}.a{fill:#3d6aff}.g{fill:#30a46c}.w{fill:#f5a524}.x{fill:#e5484d}.t{fill:#1e293b;font:700 15px sans-serif;text-anchor:middle}.s{fill:#64748b;font:12px sans-serif;text-anchor:middle}@media (prefers-color-scheme:dark){.l{stroke:#a3b1c6}.f{fill:#334155}.t{fill:#f1f5f9}.s{fill:#94a3b8}}</style><g transform='translate(48 6)'><rect class='f l' x='10' y='4' width='44' height='20' rx='4'/><rect class='f l' x='10' y='30' width='44' height='20' rx='4'/><circle class='g' cx='20' cy='14' r='3.5'/><circle class='g' cx='20' cy='40' r='3.5'/><path class='l' d='M32 14h13M32 40h13'/></g><text class='t' x='80' y='84'>REST API</text></svg>",
               "details": "The main REST API. Writes go to PostgreSQL in a transaction; every change also publishes an event for the workers."
             },
             {
               "id": "svc-auth",
-              "at": "A4:B4",
-              "icon": "🔑",
+              "at": "A5:B6",
               "title": "Auth",
-              "description": "Sign-in, sessions, OAuth",
+              "description": "Sessions",
+              "figure": "<svg viewBox='0 0 160 96'><style>.l{stroke:#475569;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.f{fill:#e2e8f0}.a{fill:#3d6aff}.g{fill:#30a46c}.w{fill:#f5a524}.x{fill:#e5484d}.t{fill:#1e293b;font:700 15px sans-serif;text-anchor:middle}.s{fill:#64748b;font:12px sans-serif;text-anchor:middle}@media (prefers-color-scheme:dark){.l{stroke:#a3b1c6}.f{fill:#334155}.t{fill:#f1f5f9}.s{fill:#94a3b8}}</style><g transform='translate(48 6)'><path class='l' d='M20 26V17a12 12 0 0 1 24 0v9'/><rect class='f l' x='12' y='26' width='40' height='27' rx='5'/><circle class='a' cx='32' cy='39' r='4.5'/></g><text class='t' x='80' y='84'>OpenID Connect</text></svg>",
               "details": "OpenID Connect with Google and GitHub, email magic links, sessions in Redis. Issues the tokens the gateway checks."
             },
             {
               "id": "svc-search",
-              "at": "C4:D4",
-              "icon": "🔍",
+              "at": "C5:D6",
               "title": "Search",
-              "description": "Full-text search over projects",
+              "description": "Projects",
+              "figure": "<svg viewBox='0 0 160 96'><style>.l{stroke:#475569;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.f{fill:#e2e8f0}.a{fill:#3d6aff}.g{fill:#30a46c}.w{fill:#f5a524}.x{fill:#e5484d}.t{fill:#1e293b;font:700 15px sans-serif;text-anchor:middle}.s{fill:#64748b;font:12px sans-serif;text-anchor:middle}@media (prefers-color-scheme:dark){.l{stroke:#a3b1c6}.f{fill:#334155}.t{fill:#f1f5f9}.s{fill:#94a3b8}}</style><g transform='translate(48 6)'><circle class='f l' cx='27' cy='23' r='18'/><path class='l' d='M40 37l15 15' stroke-width='5'/></g><text class='t' x='80' y='84'>Full text</text></svg>",
               "details": "Reads from the search index; the index is filled by a worker from core API events."
             },
             {
               "id": "async",
-              "at": "E4:F4",
-              "icon": "↻",
+              "at": "E5:F6",
               "title": "Background jobs",
-              "description": "Queue, workers, scheduler: slow or retryable work",
+              "description": "Slow or retryable work",
+              "figure": "<svg viewBox='0 0 160 96'><style>.l{stroke:#475569;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.f{fill:#e2e8f0}.a{fill:#3d6aff}.g{fill:#30a46c}.w{fill:#f5a524}.x{fill:#e5484d}.t{fill:#1e293b;font:700 15px sans-serif;text-anchor:middle}.s{fill:#64748b;font:12px sans-serif;text-anchor:middle}@media (prefers-color-scheme:dark){.l{stroke:#a3b1c6}.f{fill:#334155}.t{fill:#f1f5f9}.s{fill:#94a3b8}}</style><g transform='translate(48 6)'><circle cx='32' cy='28' r='19' fill='none' stroke='#8e8e93' stroke-width='9' stroke-dasharray='9 5.92'/><circle class='f l' cx='32' cy='28' r='16'/><circle class='a' cx='32' cy='28' r='6'/></g><text class='t' x='80' y='84' style='font-size:13px'>Queue and workers</text></svg>",
               "children": [
                 {
                   "id": "async-cron",
-                  "at": "B1:C1",
-                  "icon": "⏱",
+                  "at": "A1:B2",
                   "title": "Scheduler",
-                  "description": "Nightly and hourly jobs",
+                  "figure": "<svg viewBox='0 0 160 96'><style>.l{stroke:#475569;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.f{fill:#e2e8f0}.a{fill:#3d6aff}.g{fill:#30a46c}.w{fill:#f5a524}.x{fill:#e5484d}.t{fill:#1e293b;font:700 15px sans-serif;text-anchor:middle}.s{fill:#64748b;font:12px sans-serif;text-anchor:middle}@media (prefers-color-scheme:dark){.l{stroke:#a3b1c6}.f{fill:#334155}.t{fill:#f1f5f9}.s{fill:#94a3b8}}</style><g transform='translate(48 6)'><circle class='f l' cx='32' cy='28' r='24'/><path class='l' d='M32 13v15l10 7'/></g><text class='t' x='80' y='84'>Nightly, hourly</text></svg>",
                   "details": "Cleans up expired sessions, sends digests, reconciles billing with Stripe."
                 },
                 {
                   "id": "async-queue",
-                  "at": "C3:D3",
-                  "icon": "☰",
+                  "at": "C3:D4",
                   "title": "Queue",
-                  "description": "Events from the services",
+                  "description": "Retries",
+                  "figure": "<svg viewBox='0 0 160 96'><style>.l{stroke:#475569;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.f{fill:#e2e8f0}.a{fill:#3d6aff}.g{fill:#30a46c}.w{fill:#f5a524}.x{fill:#e5484d}.t{fill:#1e293b;font:700 15px sans-serif;text-anchor:middle}.s{fill:#64748b;font:12px sans-serif;text-anchor:middle}@media (prefers-color-scheme:dark){.l{stroke:#a3b1c6}.f{fill:#334155}.t{fill:#f1f5f9}.s{fill:#94a3b8}}</style><g transform='translate(48 6)'><rect class='f l' x='2' y='14' width='60' height='28' rx='14'/><circle class='a' cx='18' cy='28' r='6'/><circle class='a' cx='33' cy='28' r='6'/><circle class='a' cx='48' cy='28' r='6'/></g><text class='t' x='80' y='84'>Events</text></svg>",
                   "details": "The services publish events here, so nothing slow runs inside a request. Durable queue with retries and a dead-letter queue for jobs that keep failing."
                 },
                 {
                   "id": "async-workers",
-                  "at": "D5:E5",
-                  "icon": "⚙",
+                  "at": "E5:F6",
                   "title": "Workers",
-                  "description": "Emails, exports, indexing",
+                  "figure": "<svg viewBox='0 0 160 96'><style>.l{stroke:#475569;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.f{fill:#e2e8f0}.a{fill:#3d6aff}.g{fill:#30a46c}.w{fill:#f5a524}.x{fill:#e5484d}.t{fill:#1e293b;font:700 15px sans-serif;text-anchor:middle}.s{fill:#64748b;font:12px sans-serif;text-anchor:middle}@media (prefers-color-scheme:dark){.l{stroke:#a3b1c6}.f{fill:#334155}.t{fill:#f1f5f9}.s{fill:#94a3b8}}</style><g transform='translate(48 6)'><circle cx='32' cy='28' r='19' fill='none' stroke='#8e8e93' stroke-width='9' stroke-dasharray='9 5.92'/><circle class='f l' cx='32' cy='28' r='16'/><circle class='a' cx='32' cy='28' r='6'/></g><text class='t' x='80' y='84'>Emails, exports</text></svg>",
                   "details": "- Sends emails and push notifications\n- Builds CSV and PDF exports\n- Updates the search index"
                 }
               ]
             }
           ]
+        },
+        {
+          "id": "request",
+          "at": "A4:F6",
+          "title": "The path of a request",
+          "figure": "<svg viewBox='0 0 700 224'><style>.l{stroke:#475569;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.f{fill:#e2e8f0}.a{fill:#3d6aff}.g{fill:#30a46c}.w{fill:#f5a524}.x{fill:#e5484d}.t{fill:#1e293b;font:700 15px sans-serif;text-anchor:middle}.s{fill:#64748b;font:12px sans-serif;text-anchor:middle}@media (prefers-color-scheme:dark){.l{stroke:#a3b1c6}.f{fill:#334155}.t{fill:#f1f5f9}.s{fill:#94a3b8}}.q1,.q2,.q3{opacity:0;animation:12s ease-in-out infinite}.q1{animation-name:r1}.q2{animation-name:r2}.q3{animation-name:r3}@keyframes r1{0%,4%{opacity:1;transform:translate(50px,44px)}14%{opacity:1;transform:translate(170px,44px)}17%{opacity:1;transform:translate(170px,44px)}25%{opacity:1;transform:translate(290px,44px)}28%{opacity:1;transform:translate(290px,44px)}35%{opacity:1;transform:translate(410px,44px)}38%{opacity:1;transform:translate(410px,44px)}46%{opacity:1;transform:translate(540px,44px)}47%,99%{opacity:0;transform:translate(540px,44px)}to{opacity:1;transform:translate(50px,44px)}}@keyframes r2{0%,46%{opacity:0;transform:translate(410px,100px)}47%{opacity:1;transform:translate(410px,100px)}51%{opacity:1;transform:translate(410px,164px)}57%{opacity:1;transform:translate(500px,164px)}60%{opacity:1;transform:translate(540px,164px)}69%{opacity:1;transform:translate(645px,164px)}70%,to{opacity:0;transform:translate(645px,164px)}}@keyframes r3{0%,74%{opacity:0;transform:translate(50px,44px)}75%{opacity:1;transform:translate(50px,44px)}83%{opacity:1;transform:translate(170px,44px)}86%{opacity:1;transform:translate(252px,44px)}96%{opacity:1;transform:translate(252px,44px)}97%,to{opacity:0;transform:translate(252px,44px)}}</style><path class='l' d='M86 44h50M204 44h50M326 44h50M446 44h56'/><path class='l' d='M410 104V164H496M582 164h26'/><circle class='a q1' r='10'/><circle class='w q2' r='10'/><circle class='x q3' r='10'/><g transform='translate(18 16) scale(1)'><rect class='f l' x='4' y='6' width='56' height='44' rx='5'/><path class='l' d='M4 18h56'/><circle class='x' cx='12' cy='12' r='2.5'/><circle class='w' cx='20' cy='12' r='2.5'/><circle class='g' cx='28' cy='12' r='2.5'/></g><text class='t' x='50' y='94' style='font-size:15px;text-anchor:middle'>Browser</text><g transform='translate(138 16) scale(1)'><path class='f l' d='M32 3l22 8v16c0 14-9 22-22 27C19 49 10 41 10 27V11z'/><path d='M22 28l8 8 13-15' stroke='#30a46c' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></g><text class='t' x='170' y='94' style='font-size:15px;text-anchor:middle'>Firewall</text><g transform='translate(258 16) scale(1)'><path class='l' d='M20 26V17a12 12 0 0 1 24 0v9'/><rect class='f l' x='12' y='26' width='40' height='27' rx='5'/><circle class='a' cx='32' cy='39' r='4.5'/></g><text class='t' x='290' y='94' style='font-size:15px;text-anchor:middle'>Gateway</text><g transform='translate(378 16) scale(1)'><rect class='f l' x='10' y='4' width='44' height='20' rx='4'/><rect class='f l' x='10' y='30' width='44' height='20' rx='4'/><circle class='g' cx='20' cy='14' r='3.5'/><circle class='g' cx='20' cy='40' r='3.5'/><path class='l' d='M32 14h13M32 40h13'/></g><text class='t' x='410' y='94' style='font-size:15px;text-anchor:middle'>Core API</text><g transform='translate(508 16) scale(1)'><path class='f l' d='M12 12v32c0 5 9 8 20 8s20-3 20-8V12'/><ellipse class='f l' cx='32' cy='12' rx='20' ry='8'/><path class='l' d='M12 28c0 5 9 8 20 8s20-3 20-8'/></g><text class='t' x='540' y='94' style='font-size:15px;text-anchor:middle'>PostgreSQL</text><g transform='translate(504.8 136) scale(1.1)'><rect class='f l' x='2' y='14' width='60' height='28' rx='14'/><circle class='a' cx='18' cy='28' r='6'/><circle class='a' cx='33' cy='28' r='6'/><circle class='a' cx='48' cy='28' r='6'/></g><text class='t' x='540' y='214' style='font-size:15px;text-anchor:middle'>Queue</text><g transform='translate(613 136) scale(1)'><circle cx='32' cy='28' r='19' fill='none' stroke='#8e8e93' stroke-width='9' stroke-dasharray='9 5.92'/><circle class='f l' cx='32' cy='28' r='16'/><circle class='a' cx='32' cy='28' r='6'/></g><text class='t' x='645' y='214' style='font-size:15px;text-anchor:middle'>Workers</text><text class='s' x='290' y='114' style='font-size:13px;text-anchor:middle'>no session: stops here</text><text class='s' x='462' y='184' style='font-size:13px;text-anchor:middle'>event</text><text class='s' x='52' y='164' style='font-size:14px;text-anchor:start'>request</text><text class='s' x='52' y='186' style='font-size:14px;text-anchor:start'>event for the workers</text><text class='s' x='52' y='208' style='font-size:14px;text-anchor:start'>no valid session</text><circle class='a' cx='36' cy='159' r='7'/><circle class='w' cx='36' cy='181' r='7'/><circle class='x' cx='36' cy='203' r='7'/></svg>",
+          "details": "1. The firewall blocks known attack patterns and abusive bots.\n2. The API gateway checks the session or token, applies rate limits and routes `/api/*` to a service. A request without a valid session stops here.\n3. The core API writes to PostgreSQL in a transaction and publishes an event.\n4. The queue holds the event until a worker takes it, so nothing slow runs inside the request."
         }
-      ],
-      "at": "B3:C3"
+      ]
     },
     {
       "id": "data",
-      "at": "B5:C5",
-      "icon": "🗄",
+      "at": "A6:C6",
       "title": "Data",
       "description": "PostgreSQL, Redis, files, search index",
+      "figure": "<svg viewBox='0 0 440 84'><style>.l{stroke:#475569;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.f{fill:#e2e8f0}.a{fill:#3d6aff}.g{fill:#30a46c}.w{fill:#f5a524}.x{fill:#e5484d}.t{fill:#1e293b;font:700 15px sans-serif;text-anchor:middle}.s{fill:#64748b;font:12px sans-serif;text-anchor:middle}@media (prefers-color-scheme:dark){.l{stroke:#a3b1c6}.f{fill:#334155}.t{fill:#f1f5f9}.s{fill:#94a3b8}}</style><text class='t' x='12' y='44' style='font-size:20px;text-anchor:start'>Data</text><g transform='translate(110.2 4) scale(0.9)'><path class='f l' d='M12 12v32c0 5 9 8 20 8s20-3 20-8V12'/><ellipse class='f l' cx='32' cy='12' rx='20' ry='8'/><path class='l' d='M12 28c0 5 9 8 20 8s20-3 20-8'/></g><text class='s' x='139.0' y='76' style='font-size:14px;text-anchor:middle'>PostgreSQL</text><g transform='translate(196.2 4) scale(0.9)'><path class='w' d='M36 2L12 32h16l-6 22 28-32H33z' stroke='#475569' stroke-width='3' stroke-linejoin='round'/></g><text class='s' x='225.0' y='76' style='font-size:14px;text-anchor:middle'>Redis</text><g transform='translate(282.2 4) scale(0.9)'><path class='f l' d='M9 14l7 36c8 4 24 4 32 0l7-36'/><ellipse class='f l' cx='32' cy='13' rx='23' ry='8'/></g><text class='s' x='311.0' y='76' style='font-size:14px;text-anchor:middle'>files</text><g transform='translate(368.2 4) scale(0.9)'><circle class='f l' cx='27' cy='23' r='18'/><path class='l' d='M40 37l15 15' stroke-width='5'/></g><text class='s' x='397.0' y='76' style='font-size:14px;text-anchor:middle'>search</text></svg>",
       "children": [
         {
           "id": "data-pg",
-          "at": "B2:C2",
-          "icon": "🐘",
+          "at": "A1:C3",
           "title": "PostgreSQL",
-          "description": "Primary and read replica",
+          "description": "Source of truth",
+          "figure": "<svg viewBox='0 0 300 180'><style>.l{stroke:#475569;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.f{fill:#e2e8f0}.a{fill:#3d6aff}.g{fill:#30a46c}.w{fill:#f5a524}.x{fill:#e5484d}.t{fill:#1e293b;font:700 15px sans-serif;text-anchor:middle}.s{fill:#64748b;font:12px sans-serif;text-anchor:middle}@media (prefers-color-scheme:dark){.l{stroke:#a3b1c6}.f{fill:#334155}.t{fill:#f1f5f9}.s{fill:#94a3b8}}</style><g transform='translate(26.8 26) scale(1.6)'><path class='f l' d='M12 12v32c0 5 9 8 20 8s20-3 20-8V12'/><ellipse class='f l' cx='32' cy='12' rx='20' ry='8'/><path class='l' d='M12 28c0 5 9 8 20 8s20-3 20-8'/></g><g transform='translate(170.8 26) scale(1.6)'><path class='f l' d='M12 12v32c0 5 9 8 20 8s20-3 20-8V12'/><ellipse class='f l' cx='32' cy='12' rx='20' ry='8'/><path class='l' d='M12 28c0 5 9 8 20 8s20-3 20-8'/></g><path class='l' d='M120 72L180 72M173.1 66.2L180 72L173.1 77.8'/><text class='t' x='78' y='138' style='font-size:16px;text-anchor:middle'>primary</text><text class='t' x='222' y='138' style='font-size:16px;text-anchor:middle'>replica</text><text class='s' x='150' y='166' style='font-size:14px;text-anchor:middle'>restore to any point of 14 days</text></svg>",
           "details": "Source of truth for workspaces, projects, users and billing state. Point-in-time recovery for 14 days. Backed up nightly, with a hot replica for reads and failover."
         },
         {
           "id": "data-redis",
-          "at": "D2:E2",
-          "icon": "⚡",
+          "at": "D1:F3",
           "title": "Redis",
-          "description": "Cache and sessions",
+          "description": "Short-lived data only",
+          "figure": "<svg viewBox='0 0 300 180'><style>.l{stroke:#475569;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.f{fill:#e2e8f0}.a{fill:#3d6aff}.g{fill:#30a46c}.w{fill:#f5a524}.x{fill:#e5484d}.t{fill:#1e293b;font:700 15px sans-serif;text-anchor:middle}.s{fill:#64748b;font:12px sans-serif;text-anchor:middle}@media (prefers-color-scheme:dark){.l{stroke:#a3b1c6}.f{fill:#334155}.t{fill:#f1f5f9}.s{fill:#94a3b8}}</style><g transform='translate(50 30) scale(1.6)'><path class='w' d='M36 2L12 32h16l-6 22 28-32H33z' stroke='#475569' stroke-width='3' stroke-linejoin='round'/></g><g transform='translate(170.4 36) scale(1.3)'><circle class='f l' cx='32' cy='28' r='24'/><path class='l' d='M32 13v15l10 7'/></g><text class='t' x='101' y='146' style='font-size:16px;text-anchor:middle'>cache</text><text class='t' x='212' y='146' style='font-size:16px;text-anchor:middle'>sessions</text></svg>",
           "details": "Short-lived data only: losing it logs users out, nothing more."
         },
         {
           "id": "data-files",
-          "at": "B4:C4",
-          "icon": "🗂",
+          "at": "A4:C6",
           "title": "Object storage",
-          "description": "Uploads and exports",
+          "description": "Uploads",
+          "figure": "<svg viewBox='0 0 300 180'><style>.l{stroke:#475569;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.f{fill:#e2e8f0}.a{fill:#3d6aff}.g{fill:#30a46c}.w{fill:#f5a524}.x{fill:#e5484d}.t{fill:#1e293b;font:700 15px sans-serif;text-anchor:middle}.s{fill:#64748b;font:12px sans-serif;text-anchor:middle}@media (prefers-color-scheme:dark){.l{stroke:#a3b1c6}.f{fill:#334155}.t{fill:#f1f5f9}.s{fill:#94a3b8}}</style><g transform='translate(28.8 34) scale(1.6)'><path class='f l' d='M9 14l7 36c8 4 24 4 32 0l7-36'/><ellipse class='f l' cx='32' cy='13' rx='23' ry='8'/></g><path class='l' d='M136 76L174 76M167.1 70.2L174 76L167.1 81.8'/><g transform='translate(174 28) scale(1.5)'><path class='f l' d='M16 3h22l12 12v38H16z'/><path class='l' d='M38 3v12h12M24 27h18M24 36h18M24 45h10'/></g><text class='t' x='80' y='146' style='font-size:16px;text-anchor:middle'>S3-compatible</text><text class='t' x='222' y='146' style='font-size:16px;text-anchor:middle'>link for 1 hour</text></svg>",
           "details": "S3-compatible bucket. Files are served through signed URLs that expire after an hour."
         },
         {
           "id": "data-index",
-          "at": "D4:E4",
-          "icon": "🔍",
+          "at": "D4:F6",
           "title": "Search index",
-          "description": "Rebuilt from events",
+          "figure": "<svg viewBox='0 0 300 180'><style>.l{stroke:#475569;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.f{fill:#e2e8f0}.a{fill:#3d6aff}.g{fill:#30a46c}.w{fill:#f5a524}.x{fill:#e5484d}.t{fill:#1e293b;font:700 15px sans-serif;text-anchor:middle}.s{fill:#64748b;font:12px sans-serif;text-anchor:middle}@media (prefers-color-scheme:dark){.l{stroke:#a3b1c6}.f{fill:#334155}.t{fill:#f1f5f9}.s{fill:#94a3b8}}</style><g transform='translate(21.2 36) scale(1.4)'><path class='f l' d='M12 12v32c0 5 9 8 20 8s20-3 20-8V12'/><ellipse class='f l' cx='32' cy='12' rx='20' ry='8'/><path class='l' d='M12 28c0 5 9 8 20 8s20-3 20-8'/></g><path class='l' d='M108 76L164 76M157.1 70.2L164 76L157.1 81.8'/><g transform='translate(177.2 36) scale(1.4)'><circle class='f l' cx='27' cy='23' r='18'/><path class='l' d='M40 37l15 15' stroke-width='5'/></g><text class='t' x='150' y='146' style='font-size:16px;text-anchor:middle'>can be rebuilt at any time</text></svg>",
           "details": "Can be dropped and rebuilt from PostgreSQL at any time."
         }
       ]
     },
     {
       "id": "ops",
-      "at": "E3:F3",
-      "icon": "📈",
+      "at": "E3:F4",
       "title": "Operations",
       "description": "Logs, metrics, alerts, deploys",
+      "figure": "<svg viewBox='0 0 160 96'><style>.l{stroke:#475569;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.f{fill:#e2e8f0}.a{fill:#3d6aff}.g{fill:#30a46c}.w{fill:#f5a524}.x{fill:#e5484d}.t{fill:#1e293b;font:700 15px sans-serif;text-anchor:middle}.s{fill:#64748b;font:12px sans-serif;text-anchor:middle}@media (prefers-color-scheme:dark){.l{stroke:#a3b1c6}.f{fill:#334155}.t{fill:#f1f5f9}.s{fill:#94a3b8}}</style><g transform='translate(48 6)'><path class='l' d='M6 4v48h54'/><path d='M12 42l12-12 11 7L56 10' stroke='#3d6aff' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/></g><text class='t' x='80' y='84'>Logs and alerts</text></svg>",
       "children": [
         {
           "id": "ops-observe",
-          "at": "A3:B3",
-          "icon": "📈",
+          "at": "A4:C6",
           "title": "Observability",
-          "description": "Logs, metrics, traces, alerts",
+          "description": "Logs, metrics",
+          "figure": "<svg viewBox='0 0 300 180'><style>.l{stroke:#475569;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.f{fill:#e2e8f0}.a{fill:#3d6aff}.g{fill:#30a46c}.w{fill:#f5a524}.x{fill:#e5484d}.t{fill:#1e293b;font:700 15px sans-serif;text-anchor:middle}.s{fill:#64748b;font:12px sans-serif;text-anchor:middle}@media (prefers-color-scheme:dark){.l{stroke:#a3b1c6}.f{fill:#334155}.t{fill:#f1f5f9}.s{fill:#94a3b8}}</style><path class='l' d='M30 14v130h244'/><path d='M34 60h240' stroke='#e5484d' stroke-width='3' stroke-dasharray='7 6'/><path d='M36 124l44-12 40 8 44-20 36 8 34-62 30-18' stroke='#3d6aff' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/><text class='s' x='42' y='50' style='font-size:14px;text-anchor:start'>alert level</text><g transform='translate(150.4 2) scale(0.8)'><path class='f l' d='M12 42c6-5 5-12 6-20a14 14 0 0 1 28 0c1 8 0 15 6 20z'/><path class='l' d='M27 49c2 4 8 4 10 0'/><circle class='x' cx='46' cy='11' r='7'/></g><text class='t' x='152' y='168' style='font-size:15px;text-anchor:middle'>error rate (example)</text></svg>",
           "details": "Structured logs, metrics with alerts on error rate and latency, distributed traces across the gateway and services."
         },
         {
           "id": "ops-ci",
-          "at": "C3:D3",
-          "icon": "🚀",
+          "at": "A1:F3",
           "title": "CI/CD",
-          "description": "Tests, builds, deploys",
+          "description": "Every merge to main",
+          "figure": "<svg viewBox='0 0 680 180'><style>.l{stroke:#475569;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.f{fill:#e2e8f0}.a{fill:#3d6aff}.g{fill:#30a46c}.w{fill:#f5a524}.x{fill:#e5484d}.t{fill:#1e293b;font:700 15px sans-serif;text-anchor:middle}.s{fill:#64748b;font:12px sans-serif;text-anchor:middle}@media (prefers-color-scheme:dark){.l{stroke:#a3b1c6}.f{fill:#334155}.t{fill:#f1f5f9}.s{fill:#94a3b8}}.c{animation:c 10s ease-in-out infinite}.k{animation:k 10s linear infinite}@keyframes c{0%,8%{opacity:1;transform:translate(60px,60px)}16%,24%{opacity:1;transform:translate(200px,60px)}32%,40%{opacity:1;transform:translate(340px,60px)}48%,66%{opacity:1;transform:translate(480px,60px)}76%,96%{opacity:1;transform:translate(620px,60px)}to{opacity:1;transform:translate(60px,60px)}}@keyframes k{0%,60%{fill:#8e8e93}62%,80%{fill:#30a46c}84%,to{fill:#8e8e93}}</style><path class='l' d='M60 60h560'/><circle class='f l' cx='60' cy='60' r='24'/><text class='t' x='60' y='112' style='font-size:17px;text-anchor:middle'>merge</text><circle class='f l' cx='200' cy='60' r='24'/><text class='t' x='200' y='112' style='font-size:17px;text-anchor:middle'>tests</text><circle class='f l' cx='340' cy='60' r='24'/><text class='t' x='340' y='112' style='font-size:17px;text-anchor:middle'>images</text><circle class='f l' cx='480' cy='60' r='24'/><text class='t' x='480' y='112' style='font-size:17px;text-anchor:middle'>staging</text><circle class='f l' cx='620' cy='60' r='24'/><text class='t' x='620' y='112' style='font-size:17px;text-anchor:middle'>production</text><circle class='a c' r='12'/><rect class='k' x='505' y='130' width='90' height='32' rx='16' fill='#8e8e93'/><text x='550' y='151' font-family='sans-serif' font-size='14' font-weight='700' fill='#fff' text-anchor='middle'>one click</text><path class='l' d='M550 126V74'/></svg>",
           "details": "Every merge to main runs tests, builds images and deploys to staging; production deploys are one click."
         },
         {
           "id": "ops-infra",
-          "at": "E3:F3",
-          "icon": "🧱",
+          "at": "D4:F6",
           "title": "Infrastructure as code",
-          "description": "Environments from code",
+          "figure": "<svg viewBox='0 0 300 180'><style>.l{stroke:#475569;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.f{fill:#e2e8f0}.a{fill:#3d6aff}.g{fill:#30a46c}.w{fill:#f5a524}.x{fill:#e5484d}.t{fill:#1e293b;font:700 15px sans-serif;text-anchor:middle}.s{fill:#64748b;font:12px sans-serif;text-anchor:middle}@media (prefers-color-scheme:dark){.l{stroke:#a3b1c6}.f{fill:#334155}.t{fill:#f1f5f9}.s{fill:#94a3b8}}</style><g transform='translate(11.6 36) scale(1.7)'><path class='f l' d='M16 3h22l12 12v38H16z'/><path class='l' d='M38 3v12h12M24 27h18M24 36h18M24 45h10'/></g><path class='l' d='M118 82L152 82M145.1 76.2L152 82L145.1 87.8'/><g transform='translate(174.4 28) scale(0.8)'><rect class='f l' x='10' y='4' width='44' height='20' rx='4'/><rect class='f l' x='10' y='30' width='44' height='20' rx='4'/><circle class='g' cx='20' cy='14' r='3.5'/><circle class='g' cx='20' cy='40' r='3.5'/><path class='l' d='M32 14h13M32 40h13'/></g><g transform='translate(236.4 28) scale(0.8)'><path class='f l' d='M12 12v32c0 5 9 8 20 8s20-3 20-8V12'/><ellipse class='f l' cx='32' cy='12' rx='20' ry='8'/><path class='l' d='M12 28c0 5 9 8 20 8s20-3 20-8'/></g><g transform='translate(174.4 88) scale(0.8)'><circle class='f l' cx='32' cy='28' r='24'/><ellipse class='l' cx='32' cy='28' rx='10' ry='24'/><path class='l' d='M8 28h48'/></g><g transform='translate(236.4 88) scale(0.8)'><path class='f l' d='M18 46a12 12 0 0 1-1-24 16 16 0 0 1 30-3 13.5 13.5 0 0 1 0 27z'/></g><text class='t' x='66' y='158' style='font-size:16px;text-anchor:middle'>code</text><text class='t' x='230' y='158' style='font-size:16px;text-anchor:middle'>environments</text></svg>",
           "details": "Networks, databases and services are described in code and reviewed like any other change."
         }
       ]
@@ -256,6 +256,11 @@
     {
       "from": "async-queue",
       "to": "async-workers"
+    },
+    {
+      "from": "svc-core",
+      "to": "async",
+      "label": "events"
     }
   ]
 }
