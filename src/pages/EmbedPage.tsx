@@ -58,6 +58,16 @@ const VIEW_IFRAME = `<iframe
   style="width: 100%; height: 520px; border: 0"
 ></iframe>`
 
+const DOCUSAURUS_CONFIG = `import remarkTakeSix from '@takesix/docusaurus/remark'
+
+export default {
+  presets: [['classic', { docs: { remarkPlugins: [remarkTakeSix] } }]],
+}`
+
+const DOCUSAURUS_MDX = `import TakeSix from '@takesix/docusaurus/TakeSix'
+
+<TakeSix src="/diagrams/architecture.takesix.json" height={600} />`
+
 const STYLE = `take-six {
   height: 70vh;
   border: 1px solid #d9dee5;
@@ -71,6 +81,7 @@ const SECTIONS = [
   { id: 'attributes', title: 'Attributes' },
   { id: 'size', title: 'Size and style' },
   { id: 'link', title: 'A link' },
+  { id: 'docusaurus', title: 'Docusaurus' },
   { id: 'react', title: 'In a React app' },
 ]
 
@@ -221,6 +232,20 @@ export function EmbedPage() {
             elsewhere. Where a page can hold an iframe but not your files, embed the link:
           </p>
           <CodeBlock code={VIEW_IFRAME} label="HTML" />
+
+          <h2 id="docusaurus">Docusaurus</h2>
+          <p>
+            <a href="https://github.com/vvapnik/takesix-docusaurus">@takesix/docusaurus</a> works with the static
+            build: the page is rendered with an empty box of the right size and the diagram appears in the browser,
+            in the site’s light or dark mode. Install it with <code>npm install @takesix/docusaurus</code> and add its
+            remark plugin, so <code>```takesix</code> code blocks become diagrams:
+          </p>
+          <CodeBlock code={DOCUSAURUS_CONFIG} label="docusaurus.config.js" />
+          <p>
+            For a file in <code>static/</code> or next to the page, use the component in MDX. It also takes{' '}
+            <code>document</code> for an imported JSON file:
+          </p>
+          <CodeBlock code={DOCUSAURUS_MDX} label="MDX" />
 
           <h2 id="react">In a React app</h2>
           <p>
