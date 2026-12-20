@@ -9,6 +9,7 @@ import { GuidePage } from './pages/GuidePage'
 import { FormatPage } from './pages/FormatPage'
 import { FaqPage } from './pages/FaqPage'
 import { EmbedPage } from './pages/EmbedPage'
+import { ConfluencePage } from './pages/ConfluencePage'
 
 // Used at build time only (scripts/prerender.mjs): every page as HTML, so
 // search engines and AI crawlers that do not run JavaScript see the text.
@@ -23,6 +24,7 @@ const PAGES: Record<string, () => ReactNode> = {
   'format/index.html': () => <FormatPage />,
   'faq/index.html': () => <FaqPage />,
   'embed/index.html': () => <EmbedPage />,
+  'confluence/index.html': () => <ConfluencePage />,
 }
 
 export const pages = Object.keys(PAGES)
