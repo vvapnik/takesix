@@ -22,6 +22,11 @@ answers as diagrams, not walls of text.
   drawn in CSS. `FORMAT.md` in takesix-core stays the exact specification.
 - **FAQ** (`faq/`): what TakeSix is and how it differs from Mermaid, C4 and
   draw.io, with `FAQPage` structured data.
+- **Embed** (`embed/`): a diagram on any web page, as an iframe, the
+  `<take-six>` element or a link to the view page.
+- **Notion** (`notion/`): a diagram in a Notion page, step by step.
+- **View** (`view/`): one diagram, read-only, from a link (`#takesix=…`) or a
+  file (`?src=…`). Not prerendered, no analytics.
 - **Editor** (`editor/index.html`, served at `/editor/`): open a
   `.takesix.json` file (button or drag and drop), edit it, save it back. No
   backend: nothing leaves the browser.

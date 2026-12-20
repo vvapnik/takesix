@@ -41,6 +41,7 @@ claude mcp add --scope user takesix -- npx -y @takesix/mcp
 - [The format in plain words](${SITE}/format/): blocks, the 6×6 grid, links, checks
 - [FAQ](${SITE}/faq/): what TakeSix is and how it differs from Mermaid, C4 and draw.io
 - [Embed](${SITE}/embed/): a diagram on any web page, as an iframe, the \`<take-six>\` web component or a link to the view page (/view/)
+- [Notion](${SITE}/notion/): a diagram in a Notion page through the Embed block and a view link
 - [Format specification](${GITHUB}/takesix-core/blob/main/FORMAT.md): the exact rules of the JSON format
 - [JSON Schema](https://takesix.vapnik.de/schema/takesix-1.0.schema.json)
 
