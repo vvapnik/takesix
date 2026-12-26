@@ -60,8 +60,9 @@ JavaScript. The browser then hydrates it. `public/robots.txt` welcomes AI
 crawlers by name; `public/sitemap.xml` lists the pages.
 
 Link previews: Open Graph and Twitter tags in both pages point to
-`public/og.png` (1200×630). Its source is `og/og.html`; regenerate the image
-with `npm run og` (headless Chrome). The landing page also carries JSON-LD
+`public/og.png` (1200×630). Its source is `og/og.html` with the
+presentation example in the real viewer; regenerate the image with `npm run og`
+(headless Chrome) after a change to the viewer's look. The landing page also carries JSON-LD
 (`WebSite`, `SoftwareSourceCode`).
 
 The READMEs of all repositories show `public/demo.gif`: the architecture

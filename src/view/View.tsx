@@ -33,5 +33,5 @@ export function View() {
   // The same loading screen as in the page's HTML, so nothing flickers
   if (!loaded) return <div className="view-message" dangerouslySetInnerHTML={{ __html: PRELOADER_HTML }} />
   if (!loaded.ok) return <div className="view-message" dangerouslySetInnerHTML={{ __html: preloaderErrorHtml(loaded.message) }} />
-  return <TakeSix className="view" document={loaded.document} theme={theme} menu syncUrl />
+  return <TakeSix className="view" document={loaded.document} baseUrl={loaded.baseUrl} theme={theme} menu syncUrl />
 }

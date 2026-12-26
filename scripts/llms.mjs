@@ -38,11 +38,11 @@ claude mcp add --scope user takesix -- npx -y @takesix/mcp
 ## Docs
 
 - [Guide: connect TakeSix to your agent](${SITE}/agents/): Claude Code, Claude Desktop, Codex, Cursor, VS Code and other MCP clients
-- [The format in plain words](${SITE}/format/): blocks, the 6×6 grid, links, checks
+- [The format in plain words](${SITE}/format/): blocks, the 6×6 grid, drawings, videos, links, checks
 - [FAQ](${SITE}/faq/): what TakeSix is and how it differs from Mermaid, C4 and draw.io
 - [Embed](${SITE}/embed/): a diagram on any web page, as an iframe, the \`<take-six>\` web component or a link to the view page (/view/)
 - [Format specification](${GITHUB}/takesix-core/blob/main/FORMAT.md): the exact rules of the JSON format
-- [JSON Schema](https://takesix.vapnik.de/schema/takesix-1.0.schema.json)
+- [JSON Schema](https://takesix.vapnik.de/schema/takesix-1.3.schema.json)
 
 ## Packages
 

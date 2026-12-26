@@ -50,7 +50,8 @@
   color: var(--ink-2);
 }
 
-.page code:not(.example-view *) {
+/* :where keeps this weak, so code in blocks and in the grid can undo it */
+.page code:not(:where(.example-view *)) {
   font-family: var(--mono);
   font-size: 0.88em;
   padding: 1px 5px;
@@ -94,6 +95,17 @@
   font-weight: 500;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+.page .secondary > button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: inherit;
+  text-underline-offset: inherit;
+  cursor: pointer;
 }
 
 /* ---------- Code with a Copy button ---------- */
@@ -375,6 +387,21 @@
   color: var(--ink-3);
 }
 
+.figure-sample {
+  margin: 12px 0 24px;
+}
+
+/* White like a card, also in the dark theme */
+.figure-sample img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.figure-sample figcaption,
 .grid-figure figcaption {
   margin-top: 8px;
   font-size: 0.88rem;
