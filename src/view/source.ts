@@ -5,7 +5,10 @@ import { readDocumentFromHash } from '@takesix/react'
 // (#takesix=..., as the editor's links carry it; never sent to a server) or
 // ?src=<url> of a public .takesix.json file, fetched by the browser.
 
-export type Loaded = { ok: true; document: TakeSixDocument } | { ok: false; message: string }
+export type Loaded =
+  // `baseUrl`: where the file came from; its relative videos and pictures load from there
+  | { ok: true; document: TakeSixDocument; baseUrl?: string }
+  | { ok: false; message: string }
 
 export const NO_DIAGRAM =
   'No diagram in this link. Open a diagram with ?src=<URL of a .takesix.json file>, ' +
@@ -57,7 +60,9 @@ async function fromUrl(src: string): Promise<Loaded> {
   } catch (e) {
     return { ok: false, message: `${url.href} is not JSON: ${(e as Error).message}` }
   }
-  return check(data, url.href)
+  const loaded = check(data, url.href)
+  // After a redirect the media are next to the file that was really read
+  return loaded.ok ? { ...loaded, baseUrl: response.url || url.href } : loaded
 }
 
 /** The diagram the page's URL points at. */
