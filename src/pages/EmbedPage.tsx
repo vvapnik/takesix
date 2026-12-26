@@ -46,7 +46,7 @@ const ELEMENT = `<script src="${ELEMENT_URL}" defer></script>
 
 const INLINE = `<take-six theme="dark" view="in=api" style="height: 600px">
   <script type="application/json">
-    { "takesix": "1.2", "title": "Online shop", "blocks": [ … ] }
+    { "takesix": "1.3", "title": "Online shop", "blocks": [ … ] }
   </script>
 </take-six>`
 
@@ -214,6 +214,11 @@ export function EmbedPage() {
             page on GitHub works as it is, the page reads the raw file:
           </p>
           <CodeBlock code={VIEW_SRC} label="URL" />
+          <p>
+            <a href="/format/#media">Videos and pictures</a> with a relative path, such as{' '}
+            <code>./media/demo.mp4</code>, load from the folder of that file. The{' '}
+            <code>{'<take-six src>'}</code> element does the same.
+          </p>
           <p>
             As with the element, the file is fetched by the reader’s browser, so the server must allow it (CORS):
             GitHub raw files and gists do. Add <code>&amp;theme=light</code> or <code>&amp;theme=dark</code> to fix the

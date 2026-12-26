@@ -7,11 +7,11 @@ import { CodeBlock } from '../shared/CodeBlock'
 
 const CORE = 'https://github.com/vvapnik/takesix-core'
 const SPEC = `${CORE}/blob/main/FORMAT.md`
-const SCHEMA_URL = 'https://takesix.vapnik.de/schema/takesix-1.2.schema.json'
+const SCHEMA_URL = 'https://takesix.vapnik.de/schema/takesix-1.3.schema.json'
 
 const EXAMPLE = `{
   "$schema": "${SCHEMA_URL}",
-  "takesix": "1.2",
+  "takesix": "1.3",
   "title": "Online shop",
   "blocks": [
     { "id": "web", "at": "A1:C1", "icon": "🖥", "title": "Web app", "description": "React SPA" },
@@ -40,17 +40,41 @@ const JOURNEY_EXAMPLE = `"journeys": [
     "steps": [
       { "label": "The whole shop" },
       { "at": "web", "label": "The customer starts in the web app" },
-      { "in": "api", "label": "The API", "duration": 8 },
+      { "in": "api", "label": "The API" },
       { "in": "orders", "notes": "Mention **refunds** here." }
     ]
   }
 ]`
+
+// Shown on the page as the drawing itself and as the JSON that holds it
+const FIGURE_SVG =
+  "<svg viewBox='0 0 320 180'><rect x='40' y='50' width='90' height='70' rx='8' fill='#e2e8f0' stroke='#475569' stroke-width='5'/>" +
+  "<path d='M145 85 H200 M188 73 L200 85 L188 97' fill='none' stroke='#3d6aff' stroke-width='5'/>" +
+  "<circle cx='245' cy='85' r='35' fill='#2fa36b'/>" +
+  "<text x='85' y='155' font-family='sans-serif' font-size='20' text-anchor='middle' fill='#64748b'>cart</text>" +
+  "<text x='245' y='155' font-family='sans-serif' font-size='20' text-anchor='middle' fill='#64748b'>paid</text></svg>"
+
+const FIGURE_EXAMPLE = `{
+  "id": "checkout",
+  "at": "A1:C3",
+  "title": "Checkout",
+  "description": "From the cart to a paid order",
+  "figure": "${FIGURE_SVG}"
+}`
+
+const FIGURE_IMAGE = `data:image/svg+xml,${encodeURIComponent(FIGURE_SVG.replace('<svg ', "<svg xmlns='http://www.w3.org/2000/svg' "))}`
+
+const MEDIA_EXAMPLE = `Assembly takes four minutes:
+
+![Assembly, top view](./media/assembly.mp4)`
 
 const SECTIONS = [
   { id: 'idea', title: 'The idea' },
   { id: 'example', title: 'A first diagram' },
   { id: 'blocks', title: 'Blocks' },
   { id: 'grid', title: 'The grid' },
+  { id: 'figures', title: 'Drawings' },
+  { id: 'media', title: 'Videos and pictures' },
   { id: 'links', title: 'Links' },
   { id: 'flowcharts', title: 'Flowcharts' },
   { id: 'tone', title: 'Tone' },
@@ -76,7 +100,7 @@ export function FormatPage() {
         </nav>
 
         <article className="doc">
-          <p className="kicker">Format 1.2</p>
+          <p className="kicker">Format 1.3</p>
           <h1>The TakeSix format</h1>
           <p className="lead">
             A TakeSix diagram is one JSON file: a tree of blocks, never more than six side by side, and the arrows
@@ -99,6 +123,10 @@ export function FormatPage() {
             </li>
             <li>
               <strong>Arrows show how parts connect</strong>, between the blocks of one screen.
+            </li>
+            <li>
+              <strong>A card can be a drawing.</strong> A block shows a device, a screen or a small chart in place of
+              its text, and still opens like any other.
             </li>
             <li>
               <strong>Long text is a level of its own.</strong> A card shows a title and a short line; a block that
@@ -145,7 +173,7 @@ export function FormatPage() {
                     <code>takesix</code>
                   </td>
                   <td>
-                    The format version, <code>"1.2"</code>. Required.
+                    The format version, <code>"1.3"</code>. Required.
                   </td>
                 </tr>
                 <tr>
@@ -225,7 +253,8 @@ export function FormatPage() {
                     <code>details</code>
                   </td>
                   <td>
-                    Long text in Markdown: lists, code, links. The block opens into it instead of child blocks, so a
+                    Long text in Markdown: lists, code, links,{' '}
+                    <a href="#media">videos and pictures</a>. The block opens into it instead of child blocks, so a
                     block has <code>children</code> or <code>details</code>, never both.
                   </td>
                 </tr>
@@ -234,6 +263,14 @@ export function FormatPage() {
                     <code>icon</code>
                   </td>
                   <td>An emoji or one character before the title.</td>
+                </tr>
+                <tr>
+                  <td>
+                    <code>figure</code>
+                  </td>
+                  <td>
+                    A drawing that fills the card, one inline SVG; see <a href="#figures">drawings</a>. Since 1.3.
+                  </td>
                 </tr>
                 <tr>
                   <td>
@@ -321,6 +358,52 @@ export function FormatPage() {
             Arrows run straight between blocks in one row or one column, so put connected blocks next to each other.
             Empty cells between small blocks leave room for arrows that branch and for their labels.
           </p>
+
+          <h2 id="figures">Drawings</h2>
+          <p>
+            <code>figure</code> puts a drawing in place of the card’s text: a device, a floor plan, a screen, a small
+            chart, a map. It is one SVG written right in the JSON:
+          </p>
+          <CodeBlock code={FIGURE_EXAMPLE} label="A block with a drawing" wrap />
+          <figure className="figure-sample">
+            <img src={FIGURE_IMAGE} width={320} height={180} alt="A cart, an arrow and a green circle: paid" />
+            <figcaption>The drawing of this block. It fills a card of any size and keeps its proportions.</figcaption>
+          </figure>
+          <ul>
+            <li>
+              Under the drawing the card keeps one line: the title, as much of the description as fits, and what is
+              inside. A card one column wide or one row tall shows the drawing alone.
+            </li>
+            <li>
+              The block opens as usual, into its <code>children</code> or <code>details</code>.
+            </li>
+            <li>
+              The SVG is shown as an image, so it has to be well-formed XML with a <code>viewBox</code>, and hold
+              everything it shows: no scripts and no files from elsewhere. At most 16,384 characters.
+            </li>
+            <li>
+              Use colours that read on light and dark, or a <code>{'<style>'}</code> with{' '}
+              <code>@media (prefers-color-scheme: dark)</code> inside the SVG.
+            </li>
+          </ul>
+
+          <h2 id="media">Videos and pictures</h2>
+          <p>
+            In <code>details</code>, a line that holds only <code>![caption](url)</code> shows a video or a picture
+            across the width of the text, with the caption under it:
+          </p>
+          <CodeBlock code={MEDIA_EXAMPLE} label="details" />
+          <ul>
+            <li>
+              A file: <code>.mp4</code>, <code>.webm</code> or <code>.mov</code> plays as a video, <code>.png</code>,{' '}
+              <code>.jpg</code>, <code>.gif</code>, <code>.webp</code> or <code>.svg</code> shows as a picture.
+            </li>
+            <li>A YouTube, Vimeo or Loom page shows that site’s player.</li>
+            <li>
+              The address starts with <code>https:</code> or is relative to the <code>.takesix.json</code> file, so a
+              diagram and its media travel together in one folder. The JSON holds the link, not the file.
+            </li>
+          </ul>
 
           <h2 id="links">Links</h2>
           <p>
@@ -448,12 +531,13 @@ export function FormatPage() {
           <p>
             Each step points at a block, like a link to a screen: <code>in</code> shows the screen inside the block,{' '}
             <code>at</code> its level with the block outlined, and a step with neither shows the top level. A step
-            can have a <code>label</code> shown with it, a <code>duration</code> in seconds for when the journey
-            plays (6 when left out), and <code>notes</code> in Markdown, like speaker notes, which viewers do not show
-            yet.
+            can have a <code>label</code> shown with it and <code>notes</code> in Markdown for the speaker, hidden
+            until the reader opens them.
           </p>
           <p>
-            Readers start a journey from the Journeys menu, step with the arrow keys or Space, or press play. The URL
+            Readers start a journey from the Journeys menu and move as in any slide show: Space or → for the next
+            step, ← for the previous one, N for the notes, Esc to close. Steps never move on by themselves: the
+            format also has a <code>duration</code> in seconds, but this viewer does not use it. The URL
             keeps the step, <code>#journey=checkout&amp;step=2</code>, so a reload or a shared link opens the same
             step. In <a href="/editor/">the editor</a>, Journeys → New journey records one: open a screen and add it
             as a step.
@@ -471,6 +555,10 @@ export function FormatPage() {
             <li>
               a block has both <code>children</code> and <code>details</code>: it opens into blocks or into text, not
               both;
+            </li>
+            <li>
+              a <code>figure</code> cannot be shown: it is not one well-formed SVG with a <code>viewBox</code>, has a
+              script, or loads something from elsewhere;
             </li>
             <li>two blocks, two links or two journeys share an id;</li>
             <li>a link or a journey step points at an id that is not a block, or a link goes from a block to itself;</li>
@@ -513,7 +601,8 @@ export function FormatPage() {
           </p>
           <p>
             The version is <code>"major.minor"</code>. A minor version only adds optional fields and values, so a 1.0
-            reader opens any 1.x file. 1.1 added <code>tone</code>, 1.2 added <code>journeys</code>. A new major version is a breaking change, and readers refuse majors they do not know.
+            reader opens any 1.x file. 1.1 added <code>tone</code>, 1.2 added <code>journeys</code>, 1.3 added{' '}
+            <code>figure</code>. A new major version is a breaking change, and readers refuse majors they do not know.
           </p>
 
           <p className="doc-next">
